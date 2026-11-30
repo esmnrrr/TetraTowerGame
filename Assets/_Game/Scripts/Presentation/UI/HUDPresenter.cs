@@ -193,6 +193,11 @@ namespace Game.Presentation.UI
             if (turnIndicator != null) turnIndicator.Hide();
         }
 
+        public void HideSelectionPanel()
+        {
+            if (selectionPanel != null) selectionPanel.SetActive(false);
+        }
+
         /// <summary>
         /// Oyun bittiğinde TurnCoordinator burayı çağırır. Mod tipine göre doğru strateji panelini açar.
         /// </summary>

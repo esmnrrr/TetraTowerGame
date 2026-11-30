@@ -10384,14 +10384,17 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 269404461133429961, guid: 07b291c91e9595a46807c1c918830bd0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1995611470}
   m_SourcePrefab: {fileID: 100100000, guid: 07b291c91e9595a46807c1c918830bd0, type: 3}
 --- !u!114 &884371019 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8139826795347080884, guid: 07b291c91e9595a46807c1c918830bd0, type: 3}
   m_PrefabInstance: {fileID: 884371018}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 884371021}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 479c16ca98766654b8c194cf0c63efd5, type: 3}
@@ -10402,12 +10405,17 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5164632876142678955, guid: 07b291c91e9595a46807c1c918830bd0, type: 3}
   m_PrefabInstance: {fileID: 884371018}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 884371021}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c31add8e7feed54aba1b8709cb6ebf0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Domain.Turns.PieceSelectionService
+--- !u!1 &884371021 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 269404461133429961, guid: 07b291c91e9595a46807c1c918830bd0, type: 3}
+  m_PrefabInstance: {fileID: 884371018}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &891252794
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21067,6 +21075,52 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &1864024477
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1864024479}
+  - component: {fileID: 1864024478}
+  m_Layer: 0
+  m_Name: OpponentGhostView
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1864024478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1864024477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5cf5c77b8236d742a5f75756bdf4251, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.Input.OpponentGhostView
+  ghostMaterial: {fileID: 2100000, guid: cb34af3a93c070344b9a7ecb4ab12993, type: 2}
+  smoothing: 18
+--- !u!4 &1864024479
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1864024477}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -6.45595, y: 1.29511, z: -0.31443}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1868497800
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22079,7 +22133,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7336443621477161776, guid: 07b291c91e9595a46807c1c918830bd0, type: 3}
   m_PrefabInstance: {fileID: 884371018}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 884371021}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0344f3fbdb013eb42821334cd0e23534, type: 3}
@@ -22090,12 +22144,31 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1337955102018929249, guid: 07b291c91e9595a46807c1c918830bd0, type: 3}
   m_PrefabInstance: {fileID: 884371018}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 884371021}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e1d8acb298e96d145ad5d04e4154a599, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Domain.Turns.TurnCoordinator
+--- !u!114 &1995611470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 884371021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4762be13c29319b419e080339deca834, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Infrastructure.Net.GhostSync
+  ShowTopMostFoldoutHeaderGroup: 1
+  placement: {fileID: 884371019}
+  coordinator: {fileID: 1995611469}
+  opponentView: {fileID: 1864024478}
+  sendRate: 15
+  hud: {fileID: 42278338}
+  hideSelectionDelay: 0.8
 --- !u!1001 &2001115077
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24183,3 +24256,4 @@ SceneRoots:
   - {fileID: 723171612}
   - {fileID: 212636246}
   - {fileID: 264969636}
+  - {fileID: 1864024479}

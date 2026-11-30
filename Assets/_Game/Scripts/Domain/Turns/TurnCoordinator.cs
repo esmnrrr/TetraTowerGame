@@ -273,7 +273,7 @@ namespace Game.Domain.Turns
             }
         }
 
-        private PieceDefinition GetPieceDefByName(string pieceName)
+        public PieceDefinition GetPieceDefByName(string pieceName)
         {
             if (string.IsNullOrEmpty(pieceName)) return null;
 
