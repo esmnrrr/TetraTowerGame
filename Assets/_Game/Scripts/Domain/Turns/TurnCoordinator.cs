@@ -241,6 +241,7 @@ namespace Game.Domain.Turns
             if (uiPresenter != null)
             {
                 uiPresenter.ShowSpecificPieceSelection(syncedPieces);
+                uiPresenter.HighlightCardForAI(0);
                 uiPresenter.UpdateRoundText(turnNumber);
 
                 // Tıklanabilirlik Durumu: Sıra bu bilgisayardaki oyuncuda mı?

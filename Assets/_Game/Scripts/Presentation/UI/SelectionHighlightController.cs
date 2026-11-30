@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using System;
 
 namespace Game.Presentation.UI
 {
@@ -23,6 +24,7 @@ namespace Game.Presentation.UI
         public Color selectedOutlineColor = new Color(1f, 0.85f, 0.2f, 1f); // Altın Sarısı / Işıltı
 
         private int currentSelectedIndex = 0;
+        public event Action<int> CardHovered;
 
         private void OnEnable()
         {
@@ -41,9 +43,16 @@ namespace Game.Presentation.UI
 
                 EventTrigger.Entry entry = new EventTrigger.Entry();
                 entry.eventID = EventTriggerType.PointerEnter;
-                entry.callback.AddListener((data) => { SelectCard(index); });
+                entry.callback.AddListener((data) => { HoverCard(index); });
                 trigger.triggers.Add(entry);
             }
+        }
+
+        private void HoverCard(int index)
+        {
+            if (index == currentSelectedIndex) return;
+            SelectCard(index);
+            CardHovered?.Invoke(index);
         }
 
         public void SelectCard(int index, bool instant = false)

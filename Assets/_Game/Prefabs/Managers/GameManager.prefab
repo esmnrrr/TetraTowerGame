@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 3160916364301088614}
   - component: {fileID: 1337955102018929249}
   - component: {fileID: 1569670946225142785}
+  - component: {fileID: 2711457828892377598}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -82,11 +83,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Domain.Turns.PieceSelectionService
   availablePieces:
-  - {fileID: 11400000, guid: 7e080f27c88fcc94ca8bd7540997ef33, type: 2}
-  - {fileID: 11400000, guid: 2efd130c44b3a554fa992aecf0fd045b, type: 2}
-  - {fileID: 11400000, guid: a278fe336e1b80342a4c575d444d9110, type: 2}
-  - {fileID: 11400000, guid: 1096df161ab19024587f2e24fe74f171, type: 2}
-  - {fileID: 11400000, guid: 340e8e91424bf844abf00b0ae0fffbe8, type: 2}
+  - {fileID: 11400000, guid: 07de7e550d119fc4491fad6667534260, type: 2}
+  - {fileID: 11400000, guid: 3999f99c7db130a4495bf6080bc2dc0c, type: 2}
+  - {fileID: 11400000, guid: 1790986caae051d40a5f8ce3fb4dd0ac, type: 2}
+  - {fileID: 11400000, guid: 544ce2cd188524e44889f5091af944f5, type: 2}
+  - {fileID: 11400000, guid: 6b9d3bad4a66a3149b2622dab76e58f0, type: 2}
 --- !u!114 &3331193199227617916
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -114,8 +115,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1691288544
-  InScenePlacedSourceGlobalObjectIdHash: 0
+  GlobalObjectIdHash: 1370625786
+  InScenePlacedSourceGlobalObjectIdHash: 217364737
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -144,7 +145,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   currentState: 0
   currentTurnNumber: 1
-  currentMode: 2
+  currentMode: 0
   currentPlayer: 0
   ActivePlayerClientId:
     UpdateTraits:
@@ -164,7 +165,7 @@ AudioSource:
   m_GameObject: {fileID: 269404461133429961}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 5070772602511640407, guid: 863f812b78efbc240b1199285f8c2283, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -252,3 +253,18 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &2711457828892377598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 269404461133429961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bad68cc2b07146642b6b33af7ec93516, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Infrastructure.Net.SelectionSync
+  ShowTopMostFoldoutHeaderGroup: 1
+  hud: {fileID: 0}
+  coordinator: {fileID: 1337955102018929249}
