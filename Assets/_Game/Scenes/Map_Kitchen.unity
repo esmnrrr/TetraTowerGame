@@ -924,6 +924,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1136565049}
     - target: {fileID: 6552206959219020946, guid: d16220ae1b0c6324d904d862b365bbf0, type: 3}
+      propertyPath: timerView
+      value: 
+      objectReference: {fileID: 1242416307}
+    - target: {fileID: 6552206959219020946, guid: d16220ae1b0c6324d904d862b365bbf0, type: 3}
       propertyPath: titleText
       value: 
       objectReference: {fileID: 1792230660}
@@ -9506,8 +9510,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4469770295478612209, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
+      propertyPath: m_Name
+      value: Timer
+      objectReference: {fileID: 0}
+    - target: {fileID: 4469770295478612209, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4915566362870708043, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -14238,6 +14246,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1030985996, guid: abc00000000000924349604405157972, type: 3}
   m_PrefabInstance: {fileID: 1230441308}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1242416307 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3631098435841101, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
+  m_PrefabInstance: {fileID: 837945160}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5c5dcd4b72a3a04bb536ab5db562e4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.TimerView
 --- !u!1 &1242797570
 GameObject:
   m_ObjectHideFlags: 0

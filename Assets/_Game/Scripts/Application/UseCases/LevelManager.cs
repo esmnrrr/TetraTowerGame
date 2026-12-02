@@ -164,6 +164,7 @@ namespace Game.Application.UseCases
                     LevelIndex = currentLevelDefinition.levelIndex,
                     StarsEarned = starsEarned,
                     IsTowerCollapsed = isTowerCollapsed,
+                    IsTimeUp = isTimeUp,  
                     ScoreOrTurns = placedPieceCount
                 };
 
