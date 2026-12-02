@@ -17,6 +17,7 @@ MonoBehaviour:
   levelIndex: 6
   displayName: "B\xF6l\xFCm 1 - A\u011F\u0131r Sorumluluk"
   boardPrefab: {fileID: 2834895854372765762, guid: e67032a865c83b2418a1c02ef6c60b14, type: 3}
+  environmentEffectPrefab: {fileID: 0}
   piecePool:
   - {fileID: 11400000, guid: 7e080f27c88fcc94ca8bd7540997ef33, type: 2}
   - {fileID: 11400000, guid: 2efd130c44b3a554fa992aecf0fd045b, type: 2}
@@ -26,6 +27,9 @@ MonoBehaviour:
   goalType: 0
   targetPieceCount: 10
   targetHeight: 5
+  isTimed: 0
+  timeLimitSeconds: 120
+  star3SecondsLeft: 0
   star1TargetCount: 10
   maxAllowedDropsForStar2: 1
   maxAllowedDropsForStar3: 0

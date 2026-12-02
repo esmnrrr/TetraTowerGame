@@ -33,6 +33,13 @@ namespace Game.Domain.Progression
         public int targetPieceCount = 10;
         public float targetHeight = 5f;
 
+        [Header("Time Limit (Süreli Level)")]
+        public bool isTimed = false;
+        [Tooltip("Toplam süre. Sadece seçim + yerleştirme süresi sayılır, fizik beklemesi sayılmaz.")]
+        public float timeLimitSeconds = 120f;
+        [Tooltip("3. yıldız için en az bu kadar saniye kala bitirme. 0 = şart yok")]
+        public float star3SecondsLeft = 0f;
+
         [Header("Star Criteria")]
         [Tooltip("1 Yıldız (Tamamlama): Temel hedefi başarma")]
         public int star1TargetCount = 10;

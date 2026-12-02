@@ -59,6 +59,9 @@ namespace Game.Presentation.UI
         [Header("Turn Indicator")]
         public TurnIndicatorView turnIndicator;
 
+        [Header("Timer")]
+        public TimerView timerView;
+
         private void Awake()
         {
             if (settingsBackButton != null)
@@ -188,6 +191,9 @@ namespace Game.Presentation.UI
             if (turnIndicator != null) turnIndicator.Show(isMyTurn);
         }
 
+        public void SetTimer(float remaining) { if (timerView != null) timerView.SetTime(remaining); }
+        public void HideTimer() { if (timerView != null) timerView.Hide(); }
+
         public void HideTurnIndicator()
         {
             if (turnIndicator != null) turnIndicator.Hide();
@@ -207,7 +213,8 @@ namespace Game.Presentation.UI
             if (selectionPanel != null) selectionPanel.SetActive(false);
             if (controlsHint != null) controlsHint.SetActive(false);
             if (roundInfo != null) roundInfo.SetActive(false);
-            HideTurnIndicator();
+            HideTurnIndicator(); 
+            HideTimer();
 
             // 2. Game Over Sesini Çal
             AudioSource audio = GetComponent<AudioSource>();

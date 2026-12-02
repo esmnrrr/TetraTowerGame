@@ -24,6 +24,10 @@ namespace Game.Application.UseCases
         public int PlacedPieceCount => placedPieceCount;
         public int DroppedPieceCount => droppedPieceCount;
 
+        public LevelTimer levelTimer;
+        public float SecondsLeft =>
+            (levelTimer != null && currentLevelDefinition != null && currentLevelDefinition.isTimed) ? levelTimer.Remaining : -1f;
+
         private void Start()
         {
             string savedMode = PlayerPrefs.GetString("SelectedGameMode", "Practice");
@@ -77,6 +81,9 @@ namespace Game.Application.UseCases
                 {
                     Instantiate(currentLevelDefinition.environmentEffectPrefab);
                 }
+
+                // 3. Level Timer'ı Başlat
+                SetupTimer();
             }
             else
             {
@@ -91,12 +98,23 @@ namespace Game.Application.UseCases
             {
                 NetworkManager.Singleton.OnServerStarted -= OnServerStarted;
             }
+
+            if (levelTimer != null && hudPresenter != null) levelTimer.Ticked -= hudPresenter.SetTimer;
         }
 
         private void OnServerStarted()
         {
             Debug.Log("[LevelManager] Server başlatıldı! Platform ağda doğuruluyor...");
             SpawnMultiplayerBoard();
+        }
+
+        private void SetupTimer()
+        {
+            if (hudPresenter != null) hudPresenter.HideTimer();
+            if (levelTimer == null || !currentLevelDefinition.isTimed) return;
+
+            if (hudPresenter != null) levelTimer.Ticked += hudPresenter.SetTimer;
+            levelTimer.Initialize(currentLevelDefinition.timeLimitSeconds);
         }
 
         private void SpawnMultiplayerBoard()
@@ -112,20 +130,6 @@ namespace Game.Application.UseCases
 
             NetworkObject netObj = boardInstance.GetComponent<NetworkObject>();
             if (netObj != null) netObj.Spawn(true);     // true: sahne yenilenince (rematch) bu da silinsin
-
-            // // 1. Host üzerinde platformu üret
-            // GameObject boardInstance = Instantiate(defaultMultiplayerBoardPrefab, Vector3.zero, Quaternion.identity);
-
-            // // 2. Ağa doğur (Client ekranında otomatik belirecek)
-            // NetworkObject netObj = boardInstance.GetComponent<NetworkObject>();
-            // if (netObj != null)
-            // {
-            //     netObj.Spawn();
-            // }
-            // else
-            // {
-            //     Debug.LogError("[LevelManager] Platform prefab'ında NetworkObject bileşeni YOK!");
-            // }
         }
 
         public void RegisterPiecePlaced()
@@ -139,14 +143,15 @@ namespace Game.Application.UseCases
             droppedPieceCount++;
         }
 
-        public void EvaluateAndFinishLevel(bool isTowerCollapsed)
+        public void EvaluateAndFinishLevel(bool isTowerCollapsed, bool isTimeUp = false)
         {
             if (currentLevelDefinition == null) return;
+            if (levelTimer != null) levelTimer.Stop();
 
             int starsEarned = 0;
-            if (!isTowerCollapsed)
+            if (!isTowerCollapsed && !isTimeUp)
             {
-                starsEarned = StarEvaluator.EvaluateStars(currentLevelDefinition, placedPieceCount, droppedPieceCount);
+                starsEarned = StarEvaluator.EvaluateStars(currentLevelDefinition, placedPieceCount, droppedPieceCount, SecondsLeft);
             }
 
             SaveLevelProgress(currentLevelDefinition.levelIndex, starsEarned);

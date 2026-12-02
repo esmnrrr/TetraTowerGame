@@ -25,6 +25,9 @@ MonoBehaviour:
   goalType: 0
   targetPieceCount: 3
   targetHeight: 5
+  isTimed: 1
+  timeLimitSeconds: 10
+  star3SecondsLeft: 0
   star1TargetCount: 3
   maxAllowedDropsForStar2: 1
   maxAllowedDropsForStar3: 0

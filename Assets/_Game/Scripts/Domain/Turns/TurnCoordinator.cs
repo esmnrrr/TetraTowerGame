@@ -70,6 +70,9 @@ namespace Game.Domain.Turns
         private PlayerType lastPlacer = PlayerType.Human;
         private ulong lastPlacerClientId = 0;
 
+        [Header("Timed Level")]
+        public LevelTimer levelTimer;
+
         private void Awake()
         {
             string savedMode = PlayerPrefs.GetString("SelectedGameMode", "Practice");
@@ -86,6 +89,23 @@ namespace Game.Domain.Turns
             {
                 StartTurn();
             }
+        }
+
+        private void OnEnable()  { if (levelTimer != null) levelTimer.TimeUp += OnLevelTimeUp; }
+        private void OnDisable() { if (levelTimer != null) levelTimer.TimeUp -= OnLevelTimeUp; }
+
+        private void OnLevelTimeUp()
+        {
+            if (currentMode != GameMode.Practice) return;
+            if (currentState == TurnState.GameOver) return;
+
+            currentState = TurnState.GameOver;
+            Debug.Log("SÜRE DOLDU!");
+
+            if (placementController != null) placementController.SelectPiece(null); // eldeki ghost'u kaldır
+
+            var lm = FindAnyObjectByType<LevelManager>();
+            if (lm != null) lm.EvaluateAndFinishLevel(isTowerCollapsed: false, isTimeUp: true);
         }
 
         public override void OnNetworkSpawn()
@@ -170,6 +190,7 @@ namespace Game.Domain.Turns
 
         public void StartTurn()
         {
+            if (levelTimer != null) levelTimer.Resume();
             if (currentState == TurnState.GameOver) return;
 
             Debug.Log($"--- TUR {currentTurnNumber} BAŞLADI | MOD: {currentMode} | SIRA: {currentPlayer} ---");
@@ -378,6 +399,7 @@ namespace Game.Domain.Turns
             }
             
             currentState = TurnState.Simulating;
+            if (levelTimer != null) levelTimer.Pause();
             if (currentMode == GameMode.VsAI && uiPresenter != null) uiPresenter.SetTurnOwner(false);
             if (currentMode == GameMode.Multiplayer && IsServer) ShowSimulationWaitClientRpc();
             Debug.Log($"Durum: Fizik Simülasyonu (Kule sallanıyor)... Bırakan: {lastPlacer}");

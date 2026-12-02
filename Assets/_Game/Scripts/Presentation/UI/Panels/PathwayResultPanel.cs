@@ -33,7 +33,9 @@ namespace Game.Presentation.UI.Panels
             // 1. Başlık ve Skor Metni
             if (titleText != null)
             {
-                titleText.text = data.IsTowerCollapsed ? "TOWER COLLAPSED!" : $"LEVEL {data.LevelIndex} DONE!";
+                titleText.text = data.IsTimeUp ? "TIME'S UP!"
+               : data.IsTowerCollapsed ? "TOWER COLLAPSED!"
+               : $"LEVEL {data.LevelIndex} DONE!";
             }
 
             if (scoreText != null)

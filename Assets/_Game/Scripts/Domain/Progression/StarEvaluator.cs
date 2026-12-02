@@ -4,7 +4,7 @@ namespace Game.Domain.Progression
 {
     public static class StarEvaluator
     {
-        public static int EvaluateStars(LevelDefinition levelDef, int placedPieceCount, int droppedPieceCount)
+        public static int EvaluateStars(LevelDefinition levelDef, int placedPieceCount, int droppedPieceCount, float secondsLeft = -1f)
         {
             int stars = 0;
 
@@ -26,7 +26,8 @@ namespace Game.Domain.Progression
             }
 
             // 3. Yıldız: Mükemmel performans (Hiç düşürmeme vb.)
-            if (droppedPieceCount <= levelDef.maxAllowedDropsForStar3)
+            bool timeOk = !levelDef.isTimed || levelDef.star3SecondsLeft <= 0f || secondsLeft >= levelDef.star3SecondsLeft;
+            if (droppedPieceCount <= levelDef.maxAllowedDropsForStar3 && timeOk)
             {
                 stars = 3;
             }
