@@ -457,16 +457,16 @@ namespace Game.Domain.Turns
                     if (currentMode == GameMode.Practice && levelManager != null)
                     {
                         levelManager.RegisterPiecePlaced();
-                        int currentCount = levelManager.PlacedPieceCount;
-                        int targetCount = levelManager.currentLevelDefinition != null ? levelManager.currentLevelDefinition.targetPieceCount : 1;
 
-                        if (currentCount >= targetCount)
+                        if (levelManager.IsGoalReached())
                         {
                             currentState = TurnState.GameOver;
                             Debug.Log("SEVİYE BAŞARIYLA TAMAMLANDI!");
                             levelManager.EvaluateAndFinishLevel(isTowerCollapsed: false);
                             return;
                         }
+
+                        levelManager.RefreshGoalHud();
                     }
 
                     StartCoroutine(EndTurnRoutine());

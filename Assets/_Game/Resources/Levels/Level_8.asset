@@ -19,14 +19,17 @@ MonoBehaviour:
   boardPrefab: {fileID: 2834895854372765762, guid: e67032a865c83b2418a1c02ef6c60b14, type: 3}
   environmentEffectPrefab: {fileID: 0}
   piecePool:
-  - {fileID: 11400000, guid: 7e080f27c88fcc94ca8bd7540997ef33, type: 2}
-  - {fileID: 11400000, guid: 2efd130c44b3a554fa992aecf0fd045b, type: 2}
-  - {fileID: 11400000, guid: a278fe336e1b80342a4c575d444d9110, type: 2}
-  - {fileID: 11400000, guid: 1096df161ab19024587f2e24fe74f171, type: 2}
-  - {fileID: 11400000, guid: 340e8e91424bf844abf00b0ae0fffbe8, type: 2}
+  - {fileID: 11400000, guid: 07de7e550d119fc4491fad6667534260, type: 2}
+  - {fileID: 11400000, guid: 3999f99c7db130a4495bf6080bc2dc0c, type: 2}
+  - {fileID: 11400000, guid: 1790986caae051d40a5f8ce3fb4dd0ac, type: 2}
+  - {fileID: 11400000, guid: 544ce2cd188524e44889f5091af944f5, type: 2}
+  - {fileID: 11400000, guid: 6b9d3bad4a66a3149b2622dab76e58f0, type: 2}
   goalType: 0
   targetPieceCount: 12
   targetHeight: 5
+  isTimed: 0
+  timeLimitSeconds: 120
+  star3SecondsLeft: 0
   star1TargetCount: 12
   maxAllowedDropsForStar2: 1
   maxAllowedDropsForStar3: 0

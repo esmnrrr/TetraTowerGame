@@ -62,6 +62,9 @@ namespace Game.Presentation.UI
         [Header("Timer")]
         public TimerView timerView;
 
+        [Header("Goal")]
+        public TMP_Text goalText;
+
         private void Awake()
         {
             if (settingsBackButton != null)
@@ -75,6 +78,13 @@ namespace Game.Presentation.UI
                 if (isPaused) ResumeGame();
                 else PauseGame();
             }
+        }
+
+        public void SetGoalProgress(string text)
+        {
+            if (goalText == null) return;
+            goalText.gameObject.SetActive(true);
+            goalText.text = text;
         }
 
         public void SetHumanInputInteractable(bool isInteractable)
@@ -214,7 +224,8 @@ namespace Game.Presentation.UI
             if (controlsHint != null) controlsHint.SetActive(false);
             if (roundInfo != null) roundInfo.SetActive(false);
             HideTurnIndicator(); 
-            HideTimer();
+            HideTimer();    
+            if (goalText != null) goalText.gameObject.SetActive(false);
 
             // 2. Game Over Sesini Çal
             AudioSource audio = GetComponent<AudioSource>();

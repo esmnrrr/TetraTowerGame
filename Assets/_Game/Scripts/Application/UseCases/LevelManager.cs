@@ -28,6 +28,13 @@ namespace Game.Application.UseCases
         public float SecondsLeft =>
             (levelTimer != null && currentLevelDefinition != null && currentLevelDefinition.isTimed) ? levelTimer.Remaining : -1f;
 
+        [Header("Goal")]
+        public TowerHeightMeter heightMeter;
+        public GoalLineView goalLine;
+
+        private ILevelGoal goal;
+        private GameObject boardInstance;
+
         private void Start()
         {
             string savedMode = PlayerPrefs.GetString("SelectedGameMode", "Practice");
@@ -69,7 +76,8 @@ namespace Game.Application.UseCases
                 {
                     //Instantiate(currentLevelDefinition.boardPrefab, Vector3.zero, Quaternion.identity);
                     var boardPrefab = currentLevelDefinition.boardPrefab;
-                    Instantiate(boardPrefab, boardPrefab.transform.position, boardPrefab.transform.rotation);
+                    // Instantiate(boardPrefab, boardPrefab.transform.position, boardPrefab.transform.rotation);
+                    boardInstance = Instantiate(boardPrefab, boardPrefab.transform.position, boardPrefab.transform.rotation);
                 }
                 else
                 {
@@ -84,6 +92,8 @@ namespace Game.Application.UseCases
 
                 // 3. Level Timer'ı Başlat
                 SetupTimer();
+                ApplyPiecePool();
+                SetupGoal();
             }
             else
             {
@@ -115,6 +125,43 @@ namespace Game.Application.UseCases
 
             if (hudPresenter != null) levelTimer.Ticked += hudPresenter.SetTimer;
             levelTimer.Initialize(currentLevelDefinition.timeLimitSeconds);
+        }
+
+        private void SetupGoal()
+        {
+            var def = currentLevelDefinition;
+
+            if (def.goalType == LevelGoalType.ReachHeight && heightMeter != null && boardInstance != null)
+            {
+                heightMeter.SetBaseline(boardInstance);
+                goal = new HeightGoal(heightMeter, def.targetHeight);
+
+                if (goalLine != null)
+                    goalLine.Show(heightMeter.BoardBounds, heightMeter.BaselineY + def.targetHeight);
+
+                Debug.Log($"[Goal] Yükseklik hedefi: taban Y={heightMeter.BaselineY:0.00}, hedef Y={heightMeter.BaselineY + def.targetHeight:0.00}");
+            }
+            else
+            {
+                if (def.goalType != LevelGoalType.ReachPieceCount)
+                    Debug.LogWarning($"[Goal] {def.goalType} henüz desteklenmiyor veya referans eksik, parça sayısı hedefi kullanılıyor.");
+                goal = new PieceCountGoal(() => placedPieceCount, def.targetPieceCount);
+            }
+
+            RefreshGoalHud();
+        }
+
+        public bool IsGoalReached() => goal != null && goal.IsReached();
+
+        public void RefreshGoalHud()
+        {
+            if (goal == null || hudPresenter == null) return;
+            hudPresenter.SetGoalProgress(goal.ProgressText);
+            Debug.Log($"[Goal] {goal.ProgressText}");
+        }
+        public void ApplyPiecePool()
+        {
+            
         }
 
         private void SpawnMultiplayerBoard()
@@ -151,7 +198,7 @@ namespace Game.Application.UseCases
             int starsEarned = 0;
             if (!isTowerCollapsed && !isTimeUp)
             {
-                starsEarned = StarEvaluator.EvaluateStars(currentLevelDefinition, placedPieceCount, droppedPieceCount, SecondsLeft);
+                starsEarned = StarEvaluator.EvaluateStars(currentLevelDefinition, IsGoalReached(), droppedPieceCount, SecondsLeft);
             }
 
             SaveLevelProgress(currentLevelDefinition.levelIndex, starsEarned);
