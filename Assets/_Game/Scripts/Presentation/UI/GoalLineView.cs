@@ -7,7 +7,8 @@ namespace Game.Presentation.UI
     {
         [SerializeField] private Material lineMaterial;
         [SerializeField] private Color color = new Color(1f, 0.85f, 0.2f, 0.9f);
-        [SerializeField] private float width = 0.06f;
+        [SerializeField] private float width = 0.001f;
+        [SerializeField] private float sideMargin = 0.1f;
 
         private LineRenderer line;
 
@@ -23,7 +24,7 @@ namespace Game.Presentation.UI
                 line.startColor = line.endColor = color;
             }
 
-            float half = board.extents.x + 1.5f;
+            float half = board.extents.x + sideMargin;
             line.SetPosition(0, new Vector3(board.center.x - half, y, board.center.z));
             line.SetPosition(1, new Vector3(board.center.x + half, y, board.center.z));
             line.enabled = true;

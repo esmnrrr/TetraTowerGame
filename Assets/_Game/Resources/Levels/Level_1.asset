@@ -24,7 +24,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1790986caae051d40a5f8ce3fb4dd0ac, type: 2}
   goalType: 1
   targetPieceCount: 3
-  targetHeight: 1
+  targetHeight: 0.3
   isTimed: 0
   timeLimitSeconds: 120
   star3SecondsLeft: 0

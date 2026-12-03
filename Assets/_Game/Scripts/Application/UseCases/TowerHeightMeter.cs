@@ -5,7 +5,7 @@ namespace Game.Application.UseCases
     /// Kule yüksekliğini ölçer. Taban = platformun üst yüzeyi (başlangıçtaki hâli).
     public class TowerHeightMeter : MonoBehaviour
     {
-        [SerializeField] private float horizontalMargin = 1f;
+        [SerializeField] private float horizontalMargin = 0.1f;
 
         public float BaselineY { get; private set; }
         public Bounds BoardBounds { get; private set; }
