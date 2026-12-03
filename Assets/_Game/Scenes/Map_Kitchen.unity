@@ -10326,6 +10326,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1606827054}
     - target: {fileID: 1337955102018929249, guid: 07b291c91e9595a46807c1c918830bd0, type: 3}
+      propertyPath: currentMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1337955102018929249, guid: 07b291c91e9595a46807c1c918830bd0, type: 3}
       propertyPath: uiPresenter
       value: 
       objectReference: {fileID: 42278338}
@@ -18025,15 +18029,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6193792103229825174, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.9414682
+      value: -6.7
       objectReference: {fileID: 0}
     - target: {fileID: 6193792103229825174, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.10843301
+      value: 1.2234048
       objectReference: {fileID: 0}
     - target: {fileID: 6193792103229825174, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -6.202215
+      value: -0.00000023383656
       objectReference: {fileID: 0}
     - target: {fileID: 6193792103229825174, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -18122,6 +18126,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Application.UseCases.TowerHeightMeter
   horizontalMargin: 1
+  baselineOffset: 0
 --- !u!1001 &1608977376
 PrefabInstance:
   m_ObjectHideFlags: 0

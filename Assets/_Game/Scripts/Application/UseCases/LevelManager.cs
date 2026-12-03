@@ -101,6 +101,12 @@ namespace Game.Application.UseCases
             }
         }
 
+        [ContextMenu("Recalculate Goal (debug)")]
+        private void DebugRecalculateGoal()
+        {
+            if (currentLevelDefinition != null && boardInstance != null) SetupGoal();
+        }
+
         private void OnDestroy()
         {
             // Olay aboneliğini temizle
