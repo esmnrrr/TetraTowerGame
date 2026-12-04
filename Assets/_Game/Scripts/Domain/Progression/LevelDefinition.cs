@@ -8,7 +8,6 @@ namespace Game.Domain.Progression
     {
         ReachPieceCount, // Belirli sayıda parçayı kuleye dizme
         ReachHeight,     // Belirli bir kule yüksekliğine ulaşma
-        Survival         // Sınırlı düşüşle belirli tur hayatta kalma
     }
 
     [CreateAssetMenu(fileName = "Level_01", menuName = "Tower Panic/Level Definition")]

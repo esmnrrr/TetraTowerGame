@@ -15,7 +15,7 @@ MonoBehaviour:
   levelID: level_kitchen_06
   worldID: world_1_classic
   levelIndex: 6
-  displayName: "B\xF6l\xFCm 1 - A\u011F\u0131r Sorumluluk"
+  displayName: "B\xF6l\xFCm 1 - Mutfak Saati"
   boardPrefab: {fileID: 2834895854372765762, guid: e67032a865c83b2418a1c02ef6c60b14, type: 3}
   environmentEffectPrefab: {fileID: 0}
   piecePool:
@@ -25,11 +25,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 544ce2cd188524e44889f5091af944f5, type: 2}
   - {fileID: 11400000, guid: 6b9d3bad4a66a3149b2622dab76e58f0, type: 2}
   goalType: 0
-  targetPieceCount: 10
+  targetPieceCount: 8
   targetHeight: 5
   isTimed: 1
-  timeLimitSeconds: 120
+  timeLimitSeconds: 90
   star3SecondsLeft: 0
-  star1TargetCount: 10
+  star1TargetCount: 40
   maxAllowedDropsForStar2: 1
   maxAllowedDropsForStar3: 0

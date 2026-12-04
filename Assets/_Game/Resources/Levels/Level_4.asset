@@ -15,7 +15,7 @@ MonoBehaviour:
   levelID: level_kitchen_04
   worldID: world_1_classic
   levelIndex: 4
-  displayName: "B\xF6l\xFCm 1 - Hassas Denge"
+  displayName: "B\xF6l\xFCm 1 - A\xE7\u0131 ve K\xF6\u015Feler"
   boardPrefab: {fileID: 2834895854372765762, guid: e67032a865c83b2418a1c02ef6c60b14, type: 3}
   environmentEffectPrefab: {fileID: 0}
   piecePool:

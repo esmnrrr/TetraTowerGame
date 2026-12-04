@@ -7,6 +7,7 @@ using Unity.Netcode;
 
 namespace Game.Application.UseCases
 {
+    [DefaultExecutionOrder(-100)]
     public class LevelManager : MonoBehaviour
     {
         [Header("Current Level Data")]
@@ -34,7 +35,6 @@ namespace Game.Application.UseCases
 
         private ILevelGoal goal;
         private GameObject boardInstance;
-
         private void Start()
         {
             string savedMode = PlayerPrefs.GetString("SelectedGameMode", "Practice");
@@ -174,7 +174,10 @@ namespace Game.Application.UseCases
         }
         public void ApplyPiecePool()
         {
-            
+            var service = hudPresenter != null ? hudPresenter.selectionService : null;
+            if (service == null || currentLevelDefinition == null) return;
+
+            service.SetPool(currentLevelDefinition.piecePool);
         }
 
         private void SpawnMultiplayerBoard()

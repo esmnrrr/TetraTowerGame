@@ -22,9 +22,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 07de7e550d119fc4491fad6667534260, type: 2}
   - {fileID: 11400000, guid: 3999f99c7db130a4495bf6080bc2dc0c, type: 2}
   - {fileID: 11400000, guid: 1790986caae051d40a5f8ce3fb4dd0ac, type: 2}
-  - {fileID: 11400000, guid: 544ce2cd188524e44889f5091af944f5, type: 2}
   goalType: 0
-  targetPieceCount: 5
+  targetPieceCount: 6
   targetHeight: 5
   isTimed: 0
   timeLimitSeconds: 120

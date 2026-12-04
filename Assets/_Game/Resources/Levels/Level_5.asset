@@ -15,7 +15,7 @@ MonoBehaviour:
   levelID: level_kitchen_05
   worldID: world_1_classic
   levelIndex: 5
-  displayName: "B\xF6l\xFCm 1 - Mutfak Kulesi"
+  displayName: "B\xF6l\xFCm 1 - Hafif Esinti"
   boardPrefab: {fileID: 2834895854372765762, guid: e67032a865c83b2418a1c02ef6c60b14, type: 3}
   environmentEffectPrefab: {fileID: 3351028649555373920, guid: da142d314b5bee84cae2b9eede52cc19, type: 3}
   piecePool:
@@ -25,7 +25,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 544ce2cd188524e44889f5091af944f5, type: 2}
   - {fileID: 11400000, guid: 6b9d3bad4a66a3149b2622dab76e58f0, type: 2}
   goalType: 0
-  targetPieceCount: 10
+  targetPieceCount: 7
   targetHeight: 5
   isTimed: 0
   timeLimitSeconds: 120
