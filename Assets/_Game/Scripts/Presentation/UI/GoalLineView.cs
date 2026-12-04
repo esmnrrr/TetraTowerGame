@@ -7,7 +7,7 @@ namespace Game.Presentation.UI
     {
         [SerializeField] private Material lineMaterial;
         [SerializeField] private Color color = new Color(1f, 0.85f, 0.2f, 0.9f);
-        [SerializeField] private float width = 0.001f;
+        [SerializeField] private float width = 0.008f;
         [SerializeField] private float sideMargin = 0.1f;
 
         private LineRenderer line;
@@ -19,10 +19,16 @@ namespace Game.Presentation.UI
                 line = gameObject.AddComponent<LineRenderer>();
                 line.useWorldSpace = true;
                 line.positionCount = 2;
-                line.sharedMaterial = lineMaterial;
-                line.startWidth = line.endWidth = width;
-                line.startColor = line.endColor = color;
+                line.numCapVertices = 0;
+                line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                line.receiveShadows = false;
             }
+
+            // Değerler her Show'da uygulanır, böylece Inspector'daki güncel değer kullanılır
+            line.sharedMaterial = lineMaterial;
+            line.widthMultiplier = 1f;
+            line.startWidth = line.endWidth = width;
+            line.startColor = line.endColor = color;
 
             float half = board.extents.x + sideMargin;
             line.SetPosition(0, new Vector3(board.center.x - half, y, board.center.z));

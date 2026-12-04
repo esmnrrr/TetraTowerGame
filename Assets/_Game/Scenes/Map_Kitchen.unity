@@ -18112,7 +18112,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.GoalLineView
   lineMaterial: {fileID: 2100000, guid: 373b60705cca5e649adef0abbd738ab1, type: 2}
   color: {r: 1, g: 0.85, b: 0.2, a: 0.9}
-  width: 0.06
+  width: 0.008
+  sideMargin: 0.1
 --- !u!114 &1606827056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18125,7 +18126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1629cca5865eb474a9d7a4874c316424, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Application.UseCases.TowerHeightMeter
-  horizontalMargin: 1
+  horizontalMargin: 0.1
   baselineOffset: 0
 --- !u!1001 &1608977376
 PrefabInstance:

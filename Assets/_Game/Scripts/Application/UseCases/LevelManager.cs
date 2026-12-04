@@ -90,10 +90,17 @@ namespace Game.Application.UseCases
                     Instantiate(currentLevelDefinition.environmentEffectPrefab);
                 }
 
-                // 3. Level Timer'ı Başlat
-                SetupTimer();
-                ApplyPiecePool();
-                SetupGoal();
+                // 3. Süre, parça havuzu ve hedef sadece Pathway (Practice) modunda geçerli
+                if (savedMode == "Practice")
+                {
+                    SetupTimer();
+                    ApplyPiecePool();
+                    SetupGoal();
+                }
+                else if (hudPresenter != null)
+                {
+                    hudPresenter.HideTimer();
+                }
             }
             else
             {
