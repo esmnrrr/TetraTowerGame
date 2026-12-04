@@ -10,6 +10,13 @@ namespace Game.Domain.Turns
         [Tooltip("Oyunda çıkabilecek tüm parçaların listesi (Inspector'dan atanacak)")]
         public List<PieceDefinition> availablePieces = new List<PieceDefinition>();
 
+        /// Level'in havuzunu uygular. Boş/null ise varsayılan (Inspector) havuz kalır.
+        public void SetPool(List<PieceDefinition> pool)
+        {
+            if (pool == null || pool.Count == 0) return;
+            availablePieces = new List<PieceDefinition>(pool);
+        }
+
         /// <summary>
         /// Havuzdan rastgele 3 parça seçer. 
         /// Tasarım belgesi kuralı: Mümkünse aynı parçanın 3 kopyası gelmesin.
@@ -19,24 +26,20 @@ namespace Game.Domain.Turns
         {
             List<PieceDefinition> selectedPieces = new List<PieceDefinition>();
 
-            // Havuzda yeterli parça yoksa hata ver
-            if (availablePieces == null || availablePieces.Count < 3)
+            if (availablePieces == null || availablePieces.Count == 0)
             {
-                Debug.LogError("PieceSelectionService: Havuzda en az 3 parça olmalı!");
+                Debug.LogError("PieceSelectionService: Havuz boş!");
                 return selectedPieces;
             }
 
-            // Orijinal listeyi bozmamak için geçici bir kopyasını oluşturuyoruz
+            bool allowDuplicates = availablePieces.Count < 3;
             List<PieceDefinition> tempPool = new List<PieceDefinition>(availablePieces);
 
-            // 3 kez rastgele parça seç
             for (int i = 0; i < 3; i++)
             {
                 int randomIndex = Random.Range(0, tempPool.Count);
                 selectedPieces.Add(tempPool[randomIndex]);
-
-                // Seçilen parçayı geçici havuzdan çıkar ki bir sonraki seçimde AYNISI gelmesin
-                tempPool.RemoveAt(randomIndex);
+                if (!allowDuplicates) tempPool.RemoveAt(randomIndex);
             }
 
             return selectedPieces;

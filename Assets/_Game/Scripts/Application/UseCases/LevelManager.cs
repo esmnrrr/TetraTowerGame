@@ -7,6 +7,7 @@ using Unity.Netcode;
 
 namespace Game.Application.UseCases
 {
+    [DefaultExecutionOrder(-100)]
     public class LevelManager : MonoBehaviour
     {
         [Header("Current Level Data")]
@@ -24,6 +25,16 @@ namespace Game.Application.UseCases
         public int PlacedPieceCount => placedPieceCount;
         public int DroppedPieceCount => droppedPieceCount;
 
+        public LevelTimer levelTimer;
+        public float SecondsLeft =>
+            (levelTimer != null && currentLevelDefinition != null && currentLevelDefinition.isTimed) ? levelTimer.Remaining : -1f;
+
+        [Header("Goal")]
+        public TowerHeightMeter heightMeter;
+        public GoalLineView goalLine;
+
+        private ILevelGoal goal;
+        private GameObject boardInstance;
         private void Start()
         {
             string savedMode = PlayerPrefs.GetString("SelectedGameMode", "Practice");
@@ -65,7 +76,8 @@ namespace Game.Application.UseCases
                 {
                     //Instantiate(currentLevelDefinition.boardPrefab, Vector3.zero, Quaternion.identity);
                     var boardPrefab = currentLevelDefinition.boardPrefab;
-                    Instantiate(boardPrefab, boardPrefab.transform.position, boardPrefab.transform.rotation);
+                    // Instantiate(boardPrefab, boardPrefab.transform.position, boardPrefab.transform.rotation);
+                    boardInstance = Instantiate(boardPrefab, boardPrefab.transform.position, boardPrefab.transform.rotation);
                 }
                 else
                 {
@@ -77,11 +89,29 @@ namespace Game.Application.UseCases
                 {
                     Instantiate(currentLevelDefinition.environmentEffectPrefab);
                 }
+
+                // 3. Süre, parça havuzu ve hedef sadece Pathway (Practice) modunda geçerli
+                if (savedMode == "Practice")
+                {
+                    SetupTimer();
+                    ApplyPiecePool();
+                    SetupGoal();
+                }
+                else if (hudPresenter != null)
+                {
+                    hudPresenter.HideTimer();
+                }
             }
             else
             {
                 Debug.LogError($"Level_{selectedLevelIndex} bulunamadı! Lütfen Resources/Levels/ klasörüne ekleyin.");
             }
+        }
+
+        [ContextMenu("Recalculate Goal (debug)")]
+        private void DebugRecalculateGoal()
+        {
+            if (currentLevelDefinition != null && boardInstance != null) SetupGoal();
         }
 
         private void OnDestroy()
@@ -91,12 +121,63 @@ namespace Game.Application.UseCases
             {
                 NetworkManager.Singleton.OnServerStarted -= OnServerStarted;
             }
+
+            if (levelTimer != null && hudPresenter != null) levelTimer.Ticked -= hudPresenter.SetTimer;
         }
 
         private void OnServerStarted()
         {
             Debug.Log("[LevelManager] Server başlatıldı! Platform ağda doğuruluyor...");
             SpawnMultiplayerBoard();
+        }
+
+        private void SetupTimer()
+        {
+            if (hudPresenter != null) hudPresenter.HideTimer();
+            if (levelTimer == null || !currentLevelDefinition.isTimed) return;
+
+            if (hudPresenter != null) levelTimer.Ticked += hudPresenter.SetTimer;
+            levelTimer.Initialize(currentLevelDefinition.timeLimitSeconds);
+        }
+
+        private void SetupGoal()
+        {
+            var def = currentLevelDefinition;
+
+            if (def.goalType == LevelGoalType.ReachHeight && heightMeter != null && boardInstance != null)
+            {
+                heightMeter.SetBaseline(boardInstance);
+                goal = new HeightGoal(heightMeter, def.targetHeight);
+
+                if (goalLine != null)
+                    goalLine.Show(heightMeter.BoardBounds, heightMeter.BaselineY + def.targetHeight);
+
+                Debug.Log($"[Goal] Yükseklik hedefi: taban Y={heightMeter.BaselineY:0.00}, hedef Y={heightMeter.BaselineY + def.targetHeight:0.00}");
+            }
+            else
+            {
+                if (def.goalType != LevelGoalType.ReachPieceCount)
+                    Debug.LogWarning($"[Goal] {def.goalType} henüz desteklenmiyor veya referans eksik, parça sayısı hedefi kullanılıyor.");
+                goal = new PieceCountGoal(() => placedPieceCount, def.targetPieceCount);
+            }
+
+            RefreshGoalHud();
+        }
+
+        public bool IsGoalReached() => goal != null && goal.IsReached();
+
+        public void RefreshGoalHud()
+        {
+            if (goal == null || hudPresenter == null) return;
+            hudPresenter.SetGoalProgress(goal.ProgressText);
+            Debug.Log($"[Goal] {goal.ProgressText}");
+        }
+        public void ApplyPiecePool()
+        {
+            var service = hudPresenter != null ? hudPresenter.selectionService : null;
+            if (service == null || currentLevelDefinition == null) return;
+
+            service.SetPool(currentLevelDefinition.piecePool);
         }
 
         private void SpawnMultiplayerBoard()
@@ -107,19 +188,11 @@ namespace Game.Application.UseCases
                 return;
             }
 
-            // 1. Host üzerinde platformu üret
-            GameObject boardInstance = Instantiate(defaultMultiplayerBoardPrefab, Vector3.zero, Quaternion.identity);
+            var prefab = defaultMultiplayerBoardPrefab;
+            GameObject boardInstance = Instantiate(prefab, prefab.transform.position, prefab.transform.rotation);
 
-            // 2. Ağa doğur (Client ekranında otomatik belirecek)
             NetworkObject netObj = boardInstance.GetComponent<NetworkObject>();
-            if (netObj != null)
-            {
-                netObj.Spawn();
-            }
-            else
-            {
-                Debug.LogError("[LevelManager] Platform prefab'ında NetworkObject bileşeni YOK!");
-            }
+            if (netObj != null) netObj.Spawn(true);     // true: sahne yenilenince (rematch) bu da silinsin
         }
 
         public void RegisterPiecePlaced()
@@ -133,14 +206,15 @@ namespace Game.Application.UseCases
             droppedPieceCount++;
         }
 
-        public void EvaluateAndFinishLevel(bool isTowerCollapsed)
+        public void EvaluateAndFinishLevel(bool isTowerCollapsed, bool isTimeUp = false)
         {
             if (currentLevelDefinition == null) return;
+            if (levelTimer != null) levelTimer.Stop();
 
             int starsEarned = 0;
-            if (!isTowerCollapsed)
+            if (!isTowerCollapsed && !isTimeUp)
             {
-                starsEarned = StarEvaluator.EvaluateStars(currentLevelDefinition, placedPieceCount, droppedPieceCount);
+                starsEarned = StarEvaluator.EvaluateStars(currentLevelDefinition, IsGoalReached(), droppedPieceCount, SecondsLeft);
             }
 
             SaveLevelProgress(currentLevelDefinition.levelIndex, starsEarned);
@@ -153,6 +227,7 @@ namespace Game.Application.UseCases
                     LevelIndex = currentLevelDefinition.levelIndex,
                     StarsEarned = starsEarned,
                     IsTowerCollapsed = isTowerCollapsed,
+                    IsTimeUp = isTimeUp,  
                     ScoreOrTurns = placedPieceCount
                 };
 

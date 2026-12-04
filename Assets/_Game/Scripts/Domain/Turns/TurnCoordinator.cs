@@ -70,6 +70,9 @@ namespace Game.Domain.Turns
         private PlayerType lastPlacer = PlayerType.Human;
         private ulong lastPlacerClientId = 0;
 
+        [Header("Timed Level")]
+        public LevelTimer levelTimer;
+
         private void Awake()
         {
             string savedMode = PlayerPrefs.GetString("SelectedGameMode", "Practice");
@@ -86,6 +89,23 @@ namespace Game.Domain.Turns
             {
                 StartTurn();
             }
+        }
+
+        private void OnEnable()  { if (levelTimer != null) levelTimer.TimeUp += OnLevelTimeUp; }
+        private void OnDisable() { if (levelTimer != null) levelTimer.TimeUp -= OnLevelTimeUp; }
+
+        private void OnLevelTimeUp()
+        {
+            if (currentMode != GameMode.Practice) return;
+            if (currentState == TurnState.GameOver) return;
+
+            currentState = TurnState.GameOver;
+            Debug.Log("SÜRE DOLDU!");
+
+            if (placementController != null) placementController.SelectPiece(null); // eldeki ghost'u kaldır
+
+            var lm = FindAnyObjectByType<LevelManager>();
+            if (lm != null) lm.EvaluateAndFinishLevel(isTowerCollapsed: false, isTimeUp: true);
         }
 
         public override void OnNetworkSpawn()
@@ -170,6 +190,7 @@ namespace Game.Domain.Turns
 
         public void StartTurn()
         {
+            if (levelTimer != null) levelTimer.Resume();
             if (currentState == TurnState.GameOver) return;
 
             Debug.Log($"--- TUR {currentTurnNumber} BAŞLADI | MOD: {currentMode} | SIRA: {currentPlayer} ---");
@@ -207,6 +228,12 @@ namespace Game.Domain.Turns
 
             if (uiPresenter != null)
             {
+                if (currentMode == GameMode.VsAI) uiPresenter.SetTurnOwner(!isAITurn);
+                else uiPresenter.HideTurnIndicator();       // Practice'te gösterge yok
+            }
+
+            if (uiPresenter != null)
+            {
                 uiPresenter.UpdateRoundText(currentTurnNumber);
                 uiPresenter.ShowPieceSelection();
                 uiPresenter.SetHumanInputInteractable(!isAITurn);
@@ -235,12 +262,20 @@ namespace Game.Domain.Turns
             if (uiPresenter != null)
             {
                 uiPresenter.ShowSpecificPieceSelection(syncedPieces);
+                uiPresenter.HighlightCardForAI(0);
                 uiPresenter.UpdateRoundText(turnNumber);
 
                 // Tıklanabilirlik Durumu: Sıra bu bilgisayardaki oyuncuda mı?
                 bool isMyTurn = (NetworkManager.Singleton != null && NetworkManager.Singleton.LocalClientId == activePlayerId);
+                uiPresenter.SetTurnOwner(isMyTurn);
                 uiPresenter.SetHumanInputInteractable(isMyTurn);
             }
+        }
+
+        [ClientRpc]
+        private void ShowSimulationWaitClientRpc()
+        {
+            if (uiPresenter != null) uiPresenter.SetTurnOwner(false);
         }
 
         [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
@@ -259,7 +294,7 @@ namespace Game.Domain.Turns
             }
         }
 
-        private PieceDefinition GetPieceDefByName(string pieceName)
+        public PieceDefinition GetPieceDefByName(string pieceName)
         {
             if (string.IsNullOrEmpty(pieceName)) return null;
 
@@ -332,6 +367,7 @@ namespace Game.Domain.Turns
             if (uiPresenter == null) return;
 
             bool isMyTurn = (NetworkManager.Singleton != null && NetworkManager.Singleton.LocalClientId == activePlayerId);
+            uiPresenter.SetTurnOwner(isMyTurn);
             uiPresenter.UpdateRoundText(currentTurnNumber);
             uiPresenter.SetHumanInputInteractable(isMyTurn);
         }
@@ -356,12 +392,6 @@ namespace Game.Domain.Turns
         {
             if (currentState != TurnState.PlacingPiece) return;
 
-            // lastPlacer = currentPlayer;
-            // if (NetworkManager.Singleton != null)
-            // {
-            //     lastPlacerClientId = NetworkManager.Singleton.LocalClientId;
-            // }
-
             lastPlacer = currentPlayer;
             if (currentMode == GameMode.Multiplayer)
             {
@@ -369,6 +399,9 @@ namespace Game.Domain.Turns
             }
             
             currentState = TurnState.Simulating;
+            if (levelTimer != null) levelTimer.Pause();
+            if (currentMode == GameMode.VsAI && uiPresenter != null) uiPresenter.SetTurnOwner(false);
+            if (currentMode == GameMode.Multiplayer && IsServer) ShowSimulationWaitClientRpc();
             Debug.Log($"Durum: Fizik Simülasyonu (Kule sallanıyor)... Bırakan: {lastPlacer}");
 
             if (settleDetector != null) settleDetector.StartDetecting();
@@ -424,16 +457,16 @@ namespace Game.Domain.Turns
                     if (currentMode == GameMode.Practice && levelManager != null)
                     {
                         levelManager.RegisterPiecePlaced();
-                        int currentCount = levelManager.PlacedPieceCount;
-                        int targetCount = levelManager.currentLevelDefinition != null ? levelManager.currentLevelDefinition.targetPieceCount : 1;
 
-                        if (currentCount >= targetCount)
+                        if (levelManager.IsGoalReached())
                         {
                             currentState = TurnState.GameOver;
                             Debug.Log("SEVİYE BAŞARIYLA TAMAMLANDI!");
                             levelManager.EvaluateAndFinishLevel(isTowerCollapsed: false);
                             return;
                         }
+
+                        levelManager.RefreshGoalHud();
                     }
 
                     StartCoroutine(EndTurnRoutine());

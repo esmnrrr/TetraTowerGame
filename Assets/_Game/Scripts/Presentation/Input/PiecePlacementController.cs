@@ -31,6 +31,10 @@ namespace Game.Presentation.Input
         //public AudioClip placeSound;         // "Tik" sesi (Başarılı bırakma)
         public AudioClip invalidPlaceSound;  // "Dizt" sesi (Geçersiz alan / Hata)
 
+        public event System.Action<PieceDefinition> GhostCreated;
+        public event System.Action<Vector3, Quaternion> GhostMoved;
+        public event System.Action GhostRemoved;
+
         private void Start()
         {
             mainCamera = UnityEngine.Camera.main;
@@ -53,6 +57,7 @@ namespace Game.Presentation.Input
             {
                 HandleMovement();
                 HandleRotation();
+                GhostMoved?.Invoke(ghostPiece.transform.position, ghostPiece.transform.rotation);
                 HandlePlacement();
             }
         }
@@ -63,6 +68,7 @@ namespace Game.Presentation.Input
             currentPieceDef = newPiece;
             if (ghostPiece != null)
             {
+                GhostRemoved?.Invoke();
                 Destroy(ghostPiece);
             }
         }
@@ -76,8 +82,7 @@ namespace Game.Presentation.Input
             {
                 if (ghostMaterial != null) r.material = ghostMaterial;
             }
-            
-            // DİKKAT: Hayalet objenin üzerindeki TÜM Collider'ları kapatıyoruz!
+            GhostCreated?.Invoke(currentPieceDef);
             Collider[] colliders = ghostPiece.GetComponentsInChildren<Collider>();
             foreach (Collider coll in colliders)
             {
@@ -170,6 +175,7 @@ namespace Game.Presentation.Input
                 // Hayaleti yok et
                 Destroy(ghostPiece);
                 ghostPiece = null;
+                GhostRemoved?.Invoke();
 
                 Debug.Log("---> 3. ADIM: Factory'den gerçek parça isteniyor...");
 
