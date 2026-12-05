@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 496451148131739312, guid: 41f6151081a602747b4cc70e5de886c5, type: 3}
       propertyPath: m_Name
-      value: ClassicBoard_Net
+      value: Board_Balance_Net
       objectReference: {fileID: 0}
     - target: {fileID: 984158687952796682, guid: 41f6151081a602747b4cc70e5de886c5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -56,49 +56,22 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 496451148131739312, guid: 41f6151081a602747b4cc70e5de886c5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4668588113103137736}
     - targetCorrespondingSourceObject: {fileID: 8919006318127150810, guid: 41f6151081a602747b4cc70e5de886c5, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4410503309278195637}
+      addedObject: {fileID: 4913202546885608951}
     - targetCorrespondingSourceObject: {fileID: 8919006318127150810, guid: 41f6151081a602747b4cc70e5de886c5, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 801710746046507049}
-    - targetCorrespondingSourceObject: {fileID: 8919006318127150810, guid: 41f6151081a602747b4cc70e5de886c5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1233555265563044331}
+      addedObject: {fileID: 5952283260512227004}
   m_SourcePrefab: {fileID: 100100000, guid: 41f6151081a602747b4cc70e5de886c5, type: 3}
 --- !u!1 &4256445003026887680 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8919006318127150810, guid: 41f6151081a602747b4cc70e5de886c5, type: 3}
   m_PrefabInstance: {fileID: 4672276601521144538}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &4410503309278195637
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4256445003026887680}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1469953898
-  InScenePlacedSourceGlobalObjectIdHash: 0
-  m_InScenePlacedDisabledByDefault: 0
-  DeferredDespawnTick: 0
-  Ownership: 1
-  AlwaysReplicateAsRoot: 0
-  SynchronizeTransform: 1
-  m_InScenePlaced: 0
-  ActiveSceneSynchronization: 0
-  SceneMigrationSynchronization: 0
-  SpawnWithObservers: 1
-  DontDestroyWithOwner: 0
-  AutoObjectParentSync: 1
-  SyncOwnerTransformWhenParented: 1
-  AllowOwnerToParent: 0
---- !u!114 &801710746046507049
+--- !u!114 &4913202546885608951
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -144,7 +117,7 @@ MonoBehaviour:
   SwitchTransformSpaceWhenParented: 0
   Interpolate: 1
   SlerpPosition: 0
---- !u!114 &1233555265563044331
+--- !u!114 &5952283260512227004
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -161,3 +134,35 @@ MonoBehaviour:
   UseRigidBodyForMotion: 0
   AutoUpdateKinematicState: 1
   AutoSetKinematicOnDespawn: 1
+--- !u!1 &5058946870919013482 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 496451148131739312, guid: 41f6151081a602747b4cc70e5de886c5, type: 3}
+  m_PrefabInstance: {fileID: 4672276601521144538}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4668588113103137736
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5058946870919013482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 78445858
+  InScenePlacedSourceGlobalObjectIdHash: 3442985903
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0

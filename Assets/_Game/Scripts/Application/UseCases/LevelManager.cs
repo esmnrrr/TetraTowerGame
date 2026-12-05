@@ -207,7 +207,13 @@ namespace Game.Application.UseCases
             GameObject boardInstance = Instantiate(prefab, prefab.transform.position, prefab.transform.rotation);
 
             NetworkObject netObj = boardInstance.GetComponent<NetworkObject>();
-            if (netObj != null) netObj.Spawn(true);
+            if (netObj == null)
+            {
+                Debug.LogError($"[LevelManager] '{prefab.name}' prefab'ının ROOT'unda NetworkObject yok! Platform spawn edilemedi, client göremez.");
+                Destroy(boardInstance);
+                return;
+            }
+            netObj.Spawn(true);
         }
 
         private void SpawnVsAIBoard()
