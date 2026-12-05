@@ -13,6 +13,7 @@ namespace Game.Presentation.Lobby
     public class MultiplayerSetupPresenter : MonoBehaviour
     {
         [SerializeField] private NetcodeLobbyService serviceSource;
+        [SerializeField] private BoardSelectorView boardSelector;
 
         [Header("Sekmeler")]
         [SerializeField] private Button hostTabButton;
@@ -67,7 +68,7 @@ namespace Game.Presentation.Lobby
         private void OnCreateClicked()
         {
             SetBusy(true);
-            service.Host(hostIdentity.Profile, mapSelector.SelectedIndex);
+            service.Host(hostIdentity.Profile, mapSelector.SelectedIndex, boardSelector.SelectedIndex);
         }
 
         private void OnJoinClicked()

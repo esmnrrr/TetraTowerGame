@@ -45,6 +45,7 @@ namespace Game.Infrastructure.Net
         private bool leaving;
         private bool matchStarted;
         private Coroutine joinTimer;
+        private int pendingBoard;
 
         public bool IsHost => networkManager != null && networkManager.IsHost;
         public bool IsInLobby => state != null;
@@ -53,7 +54,8 @@ namespace Game.Infrastructure.Net
         public int MapIndex => state != null ? state.MapIndex : pendingMap;
         public IReadOnlyList<LobbyPlayerInfo> Roster =>
             state != null ? state.Snapshot() : (IReadOnlyList<LobbyPlayerInfo>)Array.Empty<LobbyPlayerInfo>();
-
+        public int BoardIndex => state != null ? state.BoardIndex : pendingBoard;
+        
         // ------------------------------------------------------------------ Kurulum
         private void Awake()
         {
@@ -102,14 +104,15 @@ namespace Game.Infrastructure.Net
         }
 
         // ------------------------------------------------------------------ HOST
-        public void Host(PlayerProfile profile, int mapIndex) => _ = HostAsync(profile, mapIndex);
+        public void Host(PlayerProfile profile, int mapIndex, int boardIndex) => _ = HostAsync(profile, mapIndex, boardIndex);
 
-        private async Task HostAsync(PlayerProfile profile, int mapIndex)
+        private async Task HostAsync(PlayerProfile profile, int mapIndex, int boardIndex)
         {
             if (busy || IsInLobby || networkManager.IsListening || networkManager.ShutdownInProgress) return;
             busy = true;
             pendingProfile = profile;
             pendingMap = mapIndex;
+            pendingBoard = boardIndex;
             matchStarted = false;
 
             try
@@ -190,7 +193,7 @@ namespace Game.Infrastructure.Net
             PlayerPrefs.SetString("SelectedGameMode", "Multiplayer");
 
             if (networkManager.IsServer)
-                s.ServerInit(pendingProfile, pendingMap, pendingCode);
+                s.ServerInit(pendingProfile, pendingMap, pendingBoard, pendingCode);
             else
                 s.SubmitProfileRpc(pendingProfile.Name, pendingProfile.AvatarId);
 

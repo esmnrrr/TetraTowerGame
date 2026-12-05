@@ -5,6 +5,7 @@ using Game.Presentation.UI;
 using Game.Domain.Turns;
 using Unity.Netcode;
 using Game.Domain.Boards;
+using Game.Infrastructure.Net;
 
 namespace Game.Application.UseCases
 {
@@ -191,17 +192,22 @@ namespace Game.Application.UseCases
 
         private void SpawnMultiplayerBoard()
         {
-            if (defaultMultiplayerBoardPrefab == null)
+            // Host'un lobide seçtiği platform; bulunamazsa eski varsayılana düş
+            int boardIndex = LobbyNetworkState.Instance != null ? LobbyNetworkState.Instance.BoardIndex : 0;
+            BoardDefinition def = boardCatalog != null ? boardCatalog.Get(boardIndex) : null;
+            GameObject prefab = (def != null && def.networkPrefab != null) ? def.networkPrefab : defaultMultiplayerBoardPrefab;
+
+            if (prefab == null)
             {
-                Debug.LogError("[LevelManager] defaultMultiplayerBoardPrefab atanmamış! Lütfen Inspector'dan atayın.");
+                Debug.LogError("[LevelManager] Multiplayer platform prefab'ı bulunamadı!");
                 return;
             }
 
-            var prefab = defaultMultiplayerBoardPrefab;
+            Debug.Log($"[LevelManager] Multiplayer platformu: {prefab.name} (index {boardIndex})");
             GameObject boardInstance = Instantiate(prefab, prefab.transform.position, prefab.transform.rotation);
 
             NetworkObject netObj = boardInstance.GetComponent<NetworkObject>();
-            if (netObj != null) netObj.Spawn(true);     // true: sahne yenilenince (rematch) bu da silinsin
+            if (netObj != null) netObj.Spawn(true);
         }
 
         private void SpawnVsAIBoard()

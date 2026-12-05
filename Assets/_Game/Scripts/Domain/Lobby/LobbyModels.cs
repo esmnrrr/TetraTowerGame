@@ -54,8 +54,9 @@ namespace Game.Domain.Lobby
         void Join(string code, PlayerProfile profile);
         int MapIndex { get; }
         IReadOnlyList<LobbyPlayerInfo> Roster { get; }
-
-        void Host(PlayerProfile profile, int mapIndex);
+        int BoardIndex { get; }
+        
+        void Host(PlayerProfile profile, int mapIndex, int boardIndex);
         //void Join(string address, PlayerProfile profile);
         void SetReady(bool ready);
         void StartGame();
