@@ -651,7 +651,11 @@ namespace Game.AI
                 boxes = list.ToArray(),
                 com = volume > 0f ? weighted / volume : Vector3.zero,
                 mass = Mathf.Max(0.0001f, mass),
-                blueprint = prb != null ? BodyBlueprint.Capture(prb, root, def.PhysicsMaterial, mass) : null
+                blueprint = prb != null
+                    ? BodyBlueprint.Capture(prb, root,
+                        MapEnvironment.Current != null ? MapEnvironment.Current.ResolvePieceMaterial(def.PhysicsMaterial) : def.PhysicsMaterial,
+                        mass)
+                    : null
             };
         }
 

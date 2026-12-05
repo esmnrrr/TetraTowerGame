@@ -98,6 +98,7 @@ namespace Game.Application.UseCases
                     var boardPrefab = currentLevelDefinition.boardPrefab;
                     // Instantiate(boardPrefab, boardPrefab.transform.position, boardPrefab.transform.rotation);
                     boardInstance = Instantiate(boardPrefab, boardPrefab.transform.position, boardPrefab.transform.rotation);
+                    if (MapEnvironment.Current != null) MapEnvironment.Current.ApplyToBoard(boardInstance);
                 }
                 else
                 {
@@ -223,6 +224,7 @@ namespace Game.Application.UseCases
                 Destroy(boardInstance);
                 return;
             }
+            if (MapEnvironment.Current != null) MapEnvironment.Current.ApplyToBoard(boardInstance);
             netObj.Spawn(true);
         }
 
@@ -236,6 +238,7 @@ namespace Game.Application.UseCases
             }
 
             boardInstance = Instantiate(def.soloPrefab, def.soloPrefab.transform.position, def.soloPrefab.transform.rotation);
+            if (MapEnvironment.Current != null) MapEnvironment.Current.ApplyToBoard(boardInstance);
             if (hudPresenter != null) hudPresenter.HideTimer();
         }
 

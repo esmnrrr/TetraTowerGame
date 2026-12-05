@@ -1,6 +1,7 @@
 using UnityEngine;
 using Game.Domain.Pieces; // PieceDefinition için
 using Unity.Netcode; // NetworkObject ve NetworkManager için
+using Game.Application.UseCases;
 
 namespace Game.Application.Factories
 {
@@ -56,12 +57,13 @@ namespace Game.Application.Factories
             }
 
             // 4. Collider'ları etkinleştir ve fizik materyalini uygula
-            Collider[] colliders = realPiece.GetComponentsInChildren<Collider>();
-            foreach (Collider coll in colliders)
+            PhysicsMaterial surface = definition.PhysicsMaterial;
+            if (MapEnvironment.Current != null) surface = MapEnvironment.Current.ResolvePieceMaterial(surface);
+
+            foreach (Collider coll in realPiece.GetComponentsInChildren<Collider>())
             {
                 coll.enabled = true;
-                if (definition.PhysicsMaterial != null) coll.material = definition.PhysicsMaterial;
-
+                if (surface != null) coll.sharedMaterial = surface;
             }
 
             return realPiece;

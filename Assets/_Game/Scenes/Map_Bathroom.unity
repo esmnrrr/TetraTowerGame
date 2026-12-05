@@ -8762,6 +8762,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1030986838, guid: abc00000000001729981103144623692, type: 3}
   m_PrefabInstance: {fileID: 2049987891}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2063499407
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2063499409}
+  - component: {fileID: 2063499408}
+  m_Layer: 0
+  m_Name: MapEnvironment
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2063499408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2063499407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ce133e13919959458382ac9f3721712, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Application.UseCases.MapEnvironment
+  boardSurface: {fileID: 13400000, guid: fbfe3c99ac2f9904f812d3b3184ca69a, type: 2}
+  pieceSurface: {fileID: 13400000, guid: abb15ee0d8a7187498ff63d15b1a5a51, type: 2}
+  alwaysOnEffects: []
+--- !u!4 &2063499409
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2063499407}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2121059961
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8941,6 +8988,7 @@ SceneRoots:
   - {fileID: 1198095012}
   - {fileID: 827530190}
   - {fileID: 975602397}
+  - {fileID: 2063499409}
   - {fileID: 2141566793}
   - {fileID: 884371018}
   - {fileID: 42278337}
