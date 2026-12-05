@@ -11,6 +11,7 @@ namespace Game.Domain.Turns
         public int StarsEarned { get; set; }
         public bool IsTowerCollapsed { get; set; }
         public bool IsTimeUp { get; set; }
+        public bool HasNextLevel { get; set; }
         
         // VS / Multiplayer Modları İçin
         public bool IsWinner { get; set; } 

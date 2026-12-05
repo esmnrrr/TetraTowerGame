@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d72633094394024da69256a5c77af87, type: 3}
+  m_Name: Level_Bathroom_1
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Domain.Progression.LevelDefinition
+  levelID: level_bathroom_01
+  worldID: world_bathroom
+  levelIndex: 1
+  displayName: "B\xF6l\xFCm 1 - Mutfak"
+  boardPrefab: {fileID: 2834895854372765762, guid: e67032a865c83b2418a1c02ef6c60b14, type: 3}
+  environmentEffectPrefab: {fileID: 0}
+  piecePool:
+  - {fileID: 11400000, guid: 07de7e550d119fc4491fad6667534260, type: 2}
+  - {fileID: 11400000, guid: 3999f99c7db130a4495bf6080bc2dc0c, type: 2}
+  goalType: 0
+  targetPieceCount: 4
+  targetHeight: 0.8
+  isTimed: 0
+  timeLimitSeconds: 120
+  star3SecondsLeft: 0
+  star1TargetCount: 3
+  maxAllowedDropsForStar2: 1
+  maxAllowedDropsForStar3: 0

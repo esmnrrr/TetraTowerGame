@@ -55,6 +55,7 @@ MonoBehaviour:
   levelTimer: {fileID: 6599452366742537837}
   heightMeter: {fileID: 6011400139359890038}
   goalLine: {fileID: 4724795452795879839}
+  worldCatalog: {fileID: 11400000, guid: ab96df609958b9c428eba0a15d3622b2, type: 2}
 --- !u!114 &6599452366742537837
 MonoBehaviour:
   m_ObjectHideFlags: 0

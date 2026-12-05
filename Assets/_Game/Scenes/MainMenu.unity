@@ -19038,6 +19038,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0021c009875d65b4c873ad6799a2854f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.PathwayMapPresenter
+  worldCatalog: {fileID: 11400000, guid: ab96df609958b9c428eba0a15d3622b2, type: 2}
   levelNodes:
   - {fileID: 6964051311935332163}
   - {fileID: 791938756}
@@ -19050,7 +19051,6 @@ MonoBehaviour:
   - {fileID: 1930349503}
   - {fileID: 1951348217}
   totalStarsText: {fileID: 2146979171}
-  totalWorldStarsMax: 30
   kitchenButton: {fileID: 1728687832}
   bathroomButton: {fileID: 1362342753}
   livingRoomButton: {fileID: 791286925}

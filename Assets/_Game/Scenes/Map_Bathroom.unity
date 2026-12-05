@@ -6995,6 +6995,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 42278338}
     - target: {fileID: 3329754707531012036, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
+      propertyPath: worldCatalog
+      value: 
+      objectReference: {fileID: 11400000, guid: ab96df609958b9c428eba0a15d3622b2, type: 2}
+    - target: {fileID: 3329754707531012036, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
       propertyPath: progressRepository
       value: 
       objectReference: {fileID: 1069371194}

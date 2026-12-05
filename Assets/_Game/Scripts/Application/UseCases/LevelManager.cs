@@ -38,6 +38,10 @@ namespace Game.Application.UseCases
 
         private ILevelGoal goal;
         private GameObject boardInstance;
+
+        [Header("Worlds")]
+        public WorldCatalog worldCatalog;
+        private WorldDefinition currentWorld;
         private void Start()
         {
             string savedMode = PlayerPrefs.GetString("SelectedGameMode", "Practice");
@@ -70,11 +74,17 @@ namespace Game.Application.UseCases
 
             // --- PATHWAY / PRACTICE MODU ---
             int selectedLevelIndex = PlayerPrefs.GetInt("SelectedLevelIndex", 1);
-            
-            currentLevelDefinition = Resources.Load<LevelDefinition>($"Levels/Level_{selectedLevelIndex}");
-            if (currentLevelDefinition == null)
+            string selectedWorldID = PlayerPrefs.GetString("SelectedWorldID", "");
+
+            if (worldCatalog != null && worldCatalog.Count > 0)
             {
-                currentLevelDefinition = Resources.Load<LevelDefinition>($"Levels/Level_{selectedLevelIndex:D2}");
+                int worldIdx = worldCatalog.IndexOf(selectedWorldID);
+                currentWorld = worldCatalog.Get(Mathf.Max(0, worldIdx));
+                currentLevelDefinition = currentWorld.GetLevel(selectedLevelIndex);
+            }
+            else
+            {
+                currentLevelDefinition = Resources.Load<LevelDefinition>($"Levels/Level_{selectedLevelIndex}");
             }
 
             if (currentLevelDefinition != null)
@@ -262,7 +272,8 @@ namespace Game.Application.UseCases
                     StarsEarned = starsEarned,
                     IsTowerCollapsed = isTowerCollapsed,
                     IsTimeUp = isTimeUp,  
-                    ScoreOrTurns = placedPieceCount
+                    ScoreOrTurns = placedPieceCount,
+                    HasNextLevel = currentWorld != null && currentWorld.GetLevel(currentLevelDefinition.levelIndex + 1) != null,
                 };
 
                 hudPresenter.DisplayGameOver(resultData);
@@ -276,8 +287,9 @@ namespace Game.Application.UseCases
 
             PlayerProgress progress = progressRepository.LoadProgress();
             
-            string currentLevelID = $"level_kitchen_{levelIndex:D2}";
-            string nextLevelID = $"level_kitchen_{(levelIndex + 1):D2}";
+            string currentLevelID = currentLevelDefinition.levelID;
+            LevelDefinition nextDef = currentWorld != null ? currentWorld.GetLevel(currentLevelDefinition.levelIndex + 1) : null;
+            string nextLevelID = nextDef != null ? nextDef.levelID : null;
 
             var currentResult = progress.levelResults.Find(r => r.levelID == currentLevelID);
             if (currentResult == null)
@@ -290,7 +302,7 @@ namespace Game.Application.UseCases
                 currentResult.starsEarned = starsEarned;
             }
 
-            if (starsEarned > 0)
+            if (starsEarned > 0 && nextLevelID != null)
             {
                 var nextResult = progress.levelResults.Find(r => r.levelID == nextLevelID);
                 if (nextResult == null)

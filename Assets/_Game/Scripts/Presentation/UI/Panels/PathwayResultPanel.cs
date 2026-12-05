@@ -77,7 +77,7 @@ namespace Game.Presentation.UI.Panels
             // 4. Next (Sonraki Bölüm) Butonu Dinleyicisi
             if (nextLevelButton != null)
             {
-                bool canGoNext = !data.IsTowerCollapsed && actualStars > 0;
+                bool canGoNext = !data.IsTowerCollapsed && actualStars > 0 && data.HasNextLevel;
                 nextLevelButton.gameObject.SetActive(canGoNext);
 
                 if (canGoNext)
