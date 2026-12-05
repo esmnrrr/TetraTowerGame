@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
 using Game.Domain.Turns;
+using Game.Infrastructure.Net;
 
 namespace Game.Presentation.UI.Panels
 {
@@ -113,6 +114,7 @@ namespace Game.Presentation.UI.Panels
             Time.timeScale = 1f;
             PlayerPrefs.SetInt("OpenPathwayOnMenu", 1);
             PlayerPrefs.Save();
+            NetworkTeardown.ShutdownAndDestroy();
             SceneManager.LoadScene("MainMenu");
         }
 

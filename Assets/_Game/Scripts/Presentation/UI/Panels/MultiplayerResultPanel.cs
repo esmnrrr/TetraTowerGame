@@ -98,8 +98,7 @@ namespace Game.Presentation.UI.Panels
             // Ağ oturumunu temizce sonlandır ve Ana Menüye dön
             if (NetworkManager.Singleton != null)
             {
-                NetworkManager.Singleton.Shutdown();
-                Destroy(NetworkManager.Singleton.gameObject);
+                NetworkTeardown.ShutdownAndDestroy();
             }
 
             SceneManager.LoadScene("MainMenu");

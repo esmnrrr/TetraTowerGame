@@ -8,6 +8,7 @@ using Game.Presentation.Input;
 using UnityEngine.SceneManagement;
 using Game.Presentation.UI.Panels;
 using Unity.Netcode;
+using Game.Infrastructure.Net;
 
 namespace Game.Presentation.UI
 {
@@ -267,10 +268,7 @@ namespace Game.Presentation.UI
             }
 
             // Ağ oturumunu temizce kapat
-            if (NetworkManager.Singleton != null)
-            {
-                NetworkManager.Singleton.Shutdown();
-            }
+            NetworkTeardown.ShutdownAndDestroy();
 
             // Ana menüye güvenli dönüş yap
             SceneManager.LoadScene("MainMenu");
@@ -335,6 +333,7 @@ namespace Game.Presentation.UI
         public void ReturnToMap()
         {
             Time.timeScale = 1f;
+            NetworkTeardown.ShutdownAndDestroy();
             SceneManager.LoadScene("MainMenu");
         }
 
@@ -350,10 +349,7 @@ namespace Game.Presentation.UI
             }
 
             // Eğer Multiplayer modundaysak ağ oturumunu kapat (Rakip hükmen kazanır)
-            if (NetworkManager.Singleton != null)
-            {
-                NetworkManager.Singleton.Shutdown();
-            }
+            NetworkTeardown.ShutdownAndDestroy();
 
             SceneManager.LoadScene("MainMenu");
         }
