@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: BoardCatalog
   m_EditorClassIdentifier: Assembly-CSharp::Game.Domain.Boards.BoardCatalog
   boards:
-  - {fileID: 11400000, guid: bde963ac1222f6a499d7637ab03f582e, type: 2}
   - {fileID: 11400000, guid: 72551cfc511a81e4e88c1c03d519db43, type: 2}
+  - {fileID: 11400000, guid: bde963ac1222f6a499d7637ab03f582e, type: 2}

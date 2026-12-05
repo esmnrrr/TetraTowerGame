@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Domain.Boards.BoardDefinition
   displayName: Balance
   icon: {fileID: 0}
-  unlocked: 0
+  unlocked: 1
   soloPrefab: {fileID: 496451148131739312, guid: 41f6151081a602747b4cc70e5de886c5, type: 3}
   networkPrefab: {fileID: 5058946870919013482, guid: 0962f2674cdfbf54ea8878a8ce672596, type: 3}
