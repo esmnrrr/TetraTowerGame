@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e79a11bbcd76f4245a1b5623f6fac1d3, type: 3}
+  m_Name: Board_Classic
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Domain.Boards.BoardDefinition
+  displayName: Classic
+  icon: {fileID: 0}
+  unlocked: 1
+  soloPrefab: {fileID: 2834895854372765762, guid: e67032a865c83b2418a1c02ef6c60b14, type: 3}
+  networkPrefab: {fileID: 6091875792831205735, guid: b4229e08efa73f6478c1353678823adc, type: 3}

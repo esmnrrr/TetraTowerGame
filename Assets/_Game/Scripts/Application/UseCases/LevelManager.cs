@@ -4,6 +4,7 @@ using Game.Infrastructure.Save;
 using Game.Presentation.UI;
 using Game.Domain.Turns;
 using Unity.Netcode;
+using Game.Domain.Boards;
 
 namespace Game.Application.UseCases
 {
@@ -17,6 +18,7 @@ namespace Game.Application.UseCases
         public ProgressRepository progressRepository;
         public HUDPresenter hudPresenter;
         public GameObject defaultMultiplayerBoardPrefab;
+        public BoardCatalog boardCatalog;
 
         private int placedPieceCount = 0;
         private int droppedPieceCount = 0;
@@ -56,6 +58,13 @@ namespace Game.Application.UseCases
                     }
                 }
                 return; 
+            }
+
+            // --- VSAI MODU: pathway level'inden bağımsız, sabit platform ---
+            if (savedMode == "VsAI")
+            {
+                SpawnVsAIBoard();
+                return;
             }
 
             // --- PATHWAY / PRACTICE MODU ---
@@ -193,6 +202,19 @@ namespace Game.Application.UseCases
 
             NetworkObject netObj = boardInstance.GetComponent<NetworkObject>();
             if (netObj != null) netObj.Spawn(true);     // true: sahne yenilenince (rematch) bu da silinsin
+        }
+
+        private void SpawnVsAIBoard()
+        {
+            BoardDefinition def = boardCatalog != null ? boardCatalog.Get(0) : null;
+            if (def == null || def.soloPrefab == null)
+            {
+                Debug.LogError("LevelManager: VsAI için BoardCatalog veya soloPrefab atanmamış!");
+                return;
+            }
+
+            boardInstance = Instantiate(def.soloPrefab, def.soloPrefab.transform.position, def.soloPrefab.transform.rotation);
+            if (hudPresenter != null) hudPresenter.HideTimer();
         }
 
         public void RegisterPiecePlaced()
