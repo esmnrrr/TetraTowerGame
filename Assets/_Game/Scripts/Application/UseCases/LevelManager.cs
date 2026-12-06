@@ -230,7 +230,8 @@ namespace Game.Application.UseCases
 
         private void SpawnVsAIBoard()
         {
-            BoardDefinition def = boardCatalog != null ? boardCatalog.Get(0) : null;
+            int boardIdx = PlayerPrefs.GetInt("SelectedBoardIndex", 0);
+            BoardDefinition def = boardCatalog != null ? boardCatalog.Get(boardIdx) : null;
             if (def == null || def.soloPrefab == null)
             {
                 Debug.LogError("LevelManager: VsAI için BoardCatalog veya soloPrefab atanmamış!");

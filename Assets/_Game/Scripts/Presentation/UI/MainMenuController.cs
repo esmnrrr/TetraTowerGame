@@ -17,11 +17,11 @@ namespace Game.Presentation.UI
         [Tooltip("Haritadaki yıldızları ve kilitleri tazeleyecek olan Presenter")]
         public PathwayMapPresenter pathwayPresenter;
 
-        [Header("Scene Settings")]
-        public string gameplaySceneName = "Map_Kitchen";
-
         [Header("Lobi")]
         public LobbyNavigator lobbyNavigator;
+
+        [Tooltip("VsAI için harita + platform seçilen kart")]
+        public GameObject vsAISetupCard;
 
         private void Start()
         {
@@ -41,6 +41,7 @@ namespace Game.Presentation.UI
                 if (modeSelectionCard != null) modeSelectionCard.SetActive(false);
                 if (settingsCard != null) settingsCard.SetActive(false);
                 if (pathwayCard != null) pathwayCard.SetActive(false);
+                if (vsAISetupCard != null) vsAISetupCard.SetActive(false);
             }
         }
 
@@ -85,24 +86,16 @@ namespace Game.Presentation.UI
             if (modeSelectionCard != null) modeSelectionCard.SetActive(false);
             if (settingsCard != null) settingsCard.SetActive(false);
             if (pathwayCard != null) pathwayCard.SetActive(false); // Pathway panelini de kapatır
-            
+            if (vsAISetupCard != null) vsAISetupCard.SetActive(false);
             if (mainCard != null) mainCard.SetActive(true);
         }
 
         // --- Diğer Modlar (Doğrudan Sahneye Geçer) ---
         public void SelectVsAIMode()
         {
-            PlayerPrefs.SetString("SelectedGameMode", "VsAI");
-            PlayerPrefs.Save();
-            SceneManager.LoadScene(gameplaySceneName);
+            if (modeSelectionCard != null) modeSelectionCard.SetActive(false);
+            if (vsAISetupCard != null) vsAISetupCard.SetActive(true);
         }
-
-        // public void SelectMultiplayerMode()
-        // {
-        //     PlayerPrefs.SetString("SelectedGameMode", "Multiplayer");
-        //     PlayerPrefs.Save();
-        //     SceneManager.LoadScene(gameplaySceneName);
-        // }
 
         public void SelectMultiplayerMode()
         {
