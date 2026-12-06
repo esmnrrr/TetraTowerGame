@@ -3,7 +3,22 @@ guid: a5afbf40efe74894e8d069f793b9af8b
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Board_Balance_BaseCircle_Mat
+    second: {fileID: 2100000, guid: 048914a3ebe993e4f85dfb14772071db, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Board_Balance_Base_Mat
+    second: {fileID: 2100000, guid: fe01b9ae98f3ad0409912f4b79957552, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Board_Balance_Mat
+    second: {fileID: 2100000, guid: 917d75aeb8a187748b4706ebc23d64a2, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
