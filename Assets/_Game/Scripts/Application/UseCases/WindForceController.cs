@@ -7,6 +7,11 @@ namespace Game.Application.UseCases
         [Header("Wind Settings")]
         public Vector3 windForce = new Vector3(3f, 0, 0); // Sağ tarafa esen rüzgar
         public float windGustInterval = 5f; // Kaç saniyede bir şiddetli essin?
+        public float gustDuration = 1.5f;                // (eskiden koda gömülüydü)
+
+        [Header("Audio (opsiyonel)")]
+        public AudioSource gustAudio;                     // buhar tıslaması
+        private bool wasGusting;
         
         [Header("Visual Effects")]
         [Tooltip("Rüzgar eserken çalışacak Particle System (WindParticles objesi)")]
@@ -35,7 +40,13 @@ namespace Game.Application.UseCases
             timer += Time.fixedDeltaTime;
             
             // 1.5 saniyelik sert rüzgar periyodu
-            bool isGusting = (timer % windGustInterval) < 1.5f; 
+            bool isGusting = (timer % windGustInterval) < gustDuration;
+
+            if (gustAudio != null && isGusting != wasGusting)
+            {
+                if (isGusting) gustAudio.Play(); else gustAudio.Stop();
+            }
+            wasGusting = isGusting;
 
             // Görsel efekti rüzgar anına göre aç/kapat
             if (windParticles != null)

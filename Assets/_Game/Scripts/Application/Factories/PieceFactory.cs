@@ -57,8 +57,9 @@ namespace Game.Application.Factories
             }
 
             // 4. Collider'ları etkinleştir ve fizik materyalini uygula
-            PhysicsMaterial surface = definition.PhysicsMaterial;
-            if (MapEnvironment.Current != null) surface = MapEnvironment.Current.ResolvePieceMaterial(surface);
+            PhysicsMaterial surface = MapEnvironment.Current != null
+                ? MapEnvironment.Current.ResolvePieceMaterial(definition)
+                : definition.PhysicsMaterial;
 
             foreach (Collider coll in realPiece.GetComponentsInChildren<Collider>())
             {

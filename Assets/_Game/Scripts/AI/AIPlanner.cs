@@ -653,7 +653,7 @@ namespace Game.AI
                 mass = Mathf.Max(0.0001f, mass),
                 blueprint = prb != null
                     ? BodyBlueprint.Capture(prb, root,
-                        MapEnvironment.Current != null ? MapEnvironment.Current.ResolvePieceMaterial(def.PhysicsMaterial) : def.PhysicsMaterial,
+                        MapEnvironment.Current != null ? MapEnvironment.Current.ResolvePieceMaterial(def) : def.PhysicsMaterial,
                         mass)
                     : null
             };

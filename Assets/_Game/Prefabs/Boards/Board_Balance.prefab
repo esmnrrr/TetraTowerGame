@@ -117,7 +117,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 9b9e209f3b5d52b46ba2748365d14ef9, type: 2}
     - target: {fileID: 919132149155446097, guid: a5afbf40efe74894e8d069f793b9af8b, type: 3}
       propertyPath: m_Name
-      value: ClassicBoard
+      value: Board_Balance
       objectReference: {fileID: 0}
     - target: {fileID: 3315434386996929658, guid: a5afbf40efe74894e8d069f793b9af8b, type: 3}
       propertyPath: m_Layer
@@ -142,6 +142,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1176596842998043439}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a5afbf40efe74894e8d069f793b9af8b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 599165653543132554}
     - targetCorrespondingSourceObject: {fileID: 8206819233386589499, guid: a5afbf40efe74894e8d069f793b9af8b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8454398357114544614}
@@ -173,6 +176,23 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 8991604468272353676}
   m_SourcePrefab: {fileID: 100100000, guid: a5afbf40efe74894e8d069f793b9af8b, type: 3}
+--- !u!1 &496451148131739312 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: a5afbf40efe74894e8d069f793b9af8b, type: 3}
+  m_PrefabInstance: {fileID: 730381804786621409}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &599165653543132554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 496451148131739312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd0fd5fb3b21dd245ad780f7daee82f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Application.UseCases.BoardLookApplier
 --- !u!4 &984158687952796682 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a5afbf40efe74894e8d069f793b9af8b, type: 3}

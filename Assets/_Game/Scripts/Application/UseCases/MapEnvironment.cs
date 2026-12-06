@@ -1,4 +1,5 @@
 using UnityEngine;
+using Game.Domain.Pieces;
 
 namespace Game.Application.UseCases
 {
@@ -8,19 +9,26 @@ namespace Game.Application.UseCases
     {
         public static MapEnvironment Current { get; private set; }
 
-        [Header("Yüzey fiziği (kaygan zemin vb.)")]
+        [Header("Yüzey fiziği")]
         [Tooltip("Platformun collider'larına uygulanır. Friction Combine = Minimum olmalı.")]
         [SerializeField] private PhysicsMaterial boardSurface;
 
-        [Tooltip("Tüm parçaların PieceDefinition materyalinin yerine geçer. Boş = parçalar kendi materyalini kullanır.")]
+        [Tooltip("Tüm parçaların materyalinin yerine geçer (IgnoreMapSurface işaretli parçalar hariç).")]
         [SerializeField] private PhysicsMaterial pieceSurface;
+
+        [Header("Platform görünümü (opsiyonel)")]
+        [Tooltip("Dolu ise platformun materyalleri bununla DEĞİŞTİRİLİR (ileride ıslak texture'lı materyal için).")]
+        [SerializeField] private Material boardLook;
+
+        [Tooltip("Texture olmadan ıslak görünüm: platformun parlaklığı. 0 = kapalı, ~0.85 ıslak gösterir.")]
+        [Range(0f, 1f)] [SerializeField] private float boardSmoothness = 0f;
 
         [Header("Her zaman açık map efektleri (opsiyonel)")]
         [SerializeField] private GameObject[] alwaysOnEffects;
 
         private void Awake()
         {
-            Current = this;   // Awake, tüm Start'lardan önce çalışır: LevelManager hazır bulur
+            Current = this;   // Awake, tüm Start'lardan önce çalışır
 
             foreach (GameObject fx in alwaysOnEffects)
                 if (fx != null) Instantiate(fx);
@@ -31,15 +39,47 @@ namespace Game.Application.UseCases
             if (Current == this) Current = null;
         }
 
-        public PhysicsMaterial ResolvePieceMaterial(PhysicsMaterial original)
-            => pieceSurface != null ? pieceSurface : original;
+        public PhysicsMaterial ResolvePieceMaterial(PieceDefinition def)
+        {
+            if (def == null) return null;
+            if (def.IgnoreMapSurface || pieceSurface == null) return def.PhysicsMaterial;
+            return pieceSurface;
+        }
 
+        /// FİZİK: sadece oyunu yöneten tarafta (host / solo) çağrılır.
         public void ApplyToBoard(GameObject board)
         {
             if (boardSurface == null || board == null) return;
 
             foreach (Collider c in board.GetComponentsInChildren<Collider>())
                 c.sharedMaterial = boardSurface;
+        }
+
+        /// GÖRSEL: her oyuncuda, platformun kendisi çağırır (BoardLookApplier).
+        public void ApplyLook(GameObject board)
+        {
+            if (board == null) return;
+
+            if (boardLook != null)
+            {
+                foreach (Renderer r in board.GetComponentsInChildren<Renderer>())
+                {
+                    var mats = new Material[Mathf.Max(1, r.sharedMaterials.Length)];
+                    for (int i = 0; i < mats.Length; i++) mats[i] = boardLook;
+                    r.sharedMaterials = mats;
+                }
+            }
+
+            if (boardSmoothness > 0f)
+            {
+                var block = new MaterialPropertyBlock();
+                foreach (Renderer r in board.GetComponentsInChildren<Renderer>())
+                {
+                    r.GetPropertyBlock(block);
+                    block.SetFloat("_Smoothness", boardSmoothness);
+                    r.SetPropertyBlock(block);
+                }
+            }
         }
     }
 }

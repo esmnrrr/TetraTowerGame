@@ -25,5 +25,8 @@ namespace Game.Domain.Pieces
         [Header("UI")]
         [Tooltip("Seçim ekranında üçlü kartlarda gösterilecek 2D görsel")]
         public Sprite Icon;
+
+        [Tooltip("İşaretliyse map'in ortak yüzey materyali yerine bu parçanın kendi PhysicsMaterial'ı kullanılır (örn. sünger parça).")]
+        public bool IgnoreMapSurface;
     }
 }

@@ -20,7 +20,7 @@ MonoBehaviour:
   environmentEffectPrefab: {fileID: 0}
   piecePool:
   - {fileID: 11400000, guid: 07de7e550d119fc4491fad6667534260, type: 2}
-  - {fileID: 11400000, guid: 3999f99c7db130a4495bf6080bc2dc0c, type: 2}
+  - {fileID: 11400000, guid: 34c7e14bd2b135548ab74b5aab6de254, type: 2}
   goalType: 0
   targetPieceCount: 4
   targetHeight: 0.8
