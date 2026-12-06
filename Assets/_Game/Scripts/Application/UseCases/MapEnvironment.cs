@@ -23,6 +23,9 @@ namespace Game.Application.UseCases
         [Tooltip("Texture olmadan ıslak görünüm: platformun parlaklığı. 0 = kapalı, ~0.85 ıslak gösterir.")]
         [Range(0f, 1f)] [SerializeField] private float boardSmoothness = 0f;
 
+        [Tooltip("Islak yüzey daha koyu görünür. 1 = değişmez, 0.8 = hafif koyu.")]
+        [Range(0.5f, 1f)] [SerializeField] private float boardDarken = 1f;
+
         [Header("Her zaman açık map efektleri (opsiyonel)")]
         [SerializeField] private GameObject[] alwaysOnEffects;
 
@@ -70,13 +73,24 @@ namespace Game.Application.UseCases
                 }
             }
 
-            if (boardSmoothness > 0f)
+            if (boardSmoothness > 0f || boardDarken < 1f)
             {
                 var block = new MaterialPropertyBlock();
                 foreach (Renderer r in board.GetComponentsInChildren<Renderer>())
                 {
                     r.GetPropertyBlock(block);
-                    block.SetFloat("_Smoothness", boardSmoothness);
+
+                    if (boardSmoothness > 0f)
+                        block.SetFloat("_Smoothness", boardSmoothness);
+
+                    if (boardDarken < 1f)
+                    {
+                        Color c = r.sharedMaterial != null && r.sharedMaterial.HasProperty("_BaseColor")
+                            ? r.sharedMaterial.GetColor("_BaseColor")
+                            : Color.white;
+                        block.SetColor("_BaseColor", c * boardDarken);
+                    }
+
                     r.SetPropertyBlock(block);
                 }
             }

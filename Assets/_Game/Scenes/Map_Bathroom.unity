@@ -35,7 +35,7 @@ RenderSettings:
   m_DefaultReflectionMode: 0
   m_DefaultReflectionResolution: 128
   m_ReflectionBounces: 1
-  m_ReflectionIntensity: 0.188
+  m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
   m_UseRadianceAmbientProbe: 0
@@ -13661,7 +13661,8 @@ MonoBehaviour:
   boardSurface: {fileID: 13400000, guid: fbfe3c99ac2f9904f812d3b3184ca69a, type: 2}
   pieceSurface: {fileID: 13400000, guid: abb15ee0d8a7187498ff63d15b1a5a51, type: 2}
   boardLook: {fileID: 0}
-  boardSmoothness: 0.85
+  boardSmoothness: 1
+  boardDarken: 0.8
   alwaysOnEffects:
   - {fileID: 2341962689301986593, guid: 1d19381a8bd21f742b6dd6ec88008497, type: 3}
 --- !u!4 &2063499409
