@@ -21,8 +21,8 @@ MonoBehaviour:
   - displayName: Bathroom
     sceneName: Map_Bathroom
     icon: {fileID: 3321140373611641258, guid: 0c2e6f2af5c119941b60999262fa70d5, type: 3}
-    preview: {fileID: 0}
-    unlocked: 0
+    preview: {fileID: 3321140373611641258, guid: 0c2e6f2af5c119941b60999262fa70d5, type: 3}
+    unlocked: 1
   - displayName: Bedroom
     sceneName: Map_Bedroom
     icon: {fileID: 4619951052723145288, guid: 5732b00d4bfa7d44782f2f241597239b, type: 3}

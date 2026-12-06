@@ -364,10 +364,10 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: 1573be9d2e0e9184e884a666574c709f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 8005fe0eb7969f34fb6ab445508f5b10, type: 2}
+      objectReference: {fileID: 2100000, guid: f557d66e77f739342abd220ec707c3ff, type: 2}
     - target: {fileID: 919132149155446097, guid: 1573be9d2e0e9184e884a666574c709f, type: 3}
       propertyPath: m_Name
-      value: platform
+      value: Board_Classic
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1573be9d2e0e9184e884a666574c709f, type: 3}
       propertyPath: m_Layer
@@ -395,6 +395,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1573be9d2e0e9184e884a666574c709f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8732655219059392758}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1573be9d2e0e9184e884a666574c709f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 857868507498372506}
   m_SourcePrefab: {fileID: 100100000, guid: 1573be9d2e0e9184e884a666574c709f, type: 3}
 --- !u!1 &2834895854372765762 stripped
 GameObject:
@@ -489,6 +492,18 @@ HingeJoint:
   m_EnablePreprocessing: 1
   m_MassScale: 1
   m_ConnectedMassScale: 1
+--- !u!114 &857868507498372506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2834895854372765762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd0fd5fb3b21dd245ad780f7daee82f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Application.UseCases.BoardLookApplier
 --- !u!4 &3178488481218140920 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1573be9d2e0e9184e884a666574c709f, type: 3}

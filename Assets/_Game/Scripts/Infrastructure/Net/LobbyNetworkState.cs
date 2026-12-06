@@ -26,6 +26,9 @@ namespace Game.Infrastructure.Net
         public int MapIndex => mapIndex.Value;
         public string Code => code.Value.ToString();
 
+        private readonly NetworkVariable<int> boardIndex = new NetworkVariable<int>(0);
+        public int BoardIndex => boardIndex.Value;
+
         private void Awake()
         {
             // NetworkList mutlaka Awake'te oluşturulmalı
@@ -75,11 +78,12 @@ namespace Game.Infrastructure.Net
         }
 
         // ------------------------------------------------------------ Server tarafı
-        public void ServerInit(PlayerProfile hostProfile, int map, string lobbyCode)
+        public void ServerInit(PlayerProfile hostProfile, int map, int board, string lobbyCode)
         {
             if (!IsServer) return;
             code.Value = lobbyCode;
             mapIndex.Value = map;
+            boardIndex.Value = board;
             ServerAdd(NetworkManager.LocalClientId, hostProfile.Name, hostProfile.AvatarId, true);
         }
 

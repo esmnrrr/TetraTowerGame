@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
 using Game.Domain.Turns;
+using Game.Infrastructure.Net;
 
 namespace Game.Presentation.UI.Panels
 {
@@ -76,7 +77,7 @@ namespace Game.Presentation.UI.Panels
             // 4. Next (Sonraki Bölüm) Butonu Dinleyicisi
             if (nextLevelButton != null)
             {
-                bool canGoNext = !data.IsTowerCollapsed && actualStars > 0;
+                bool canGoNext = !data.IsTowerCollapsed && actualStars > 0 && data.HasNextLevel;
                 nextLevelButton.gameObject.SetActive(canGoNext);
 
                 if (canGoNext)
@@ -113,6 +114,7 @@ namespace Game.Presentation.UI.Panels
             Time.timeScale = 1f;
             PlayerPrefs.SetInt("OpenPathwayOnMenu", 1);
             PlayerPrefs.Save();
+            NetworkTeardown.ShutdownAndDestroy();
             SceneManager.LoadScene("MainMenu");
         }
 

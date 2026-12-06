@@ -4,6 +4,8 @@ using Game.Infrastructure.Save;
 using Game.Presentation.UI;
 using Game.Domain.Turns;
 using Unity.Netcode;
+using Game.Domain.Boards;
+using Game.Infrastructure.Net;
 
 namespace Game.Application.UseCases
 {
@@ -17,6 +19,7 @@ namespace Game.Application.UseCases
         public ProgressRepository progressRepository;
         public HUDPresenter hudPresenter;
         public GameObject defaultMultiplayerBoardPrefab;
+        public BoardCatalog boardCatalog;
 
         private int placedPieceCount = 0;
         private int droppedPieceCount = 0;
@@ -35,6 +38,10 @@ namespace Game.Application.UseCases
 
         private ILevelGoal goal;
         private GameObject boardInstance;
+
+        [Header("Worlds")]
+        public WorldCatalog worldCatalog;
+        private WorldDefinition currentWorld;
         private void Start()
         {
             string savedMode = PlayerPrefs.GetString("SelectedGameMode", "Practice");
@@ -58,13 +65,26 @@ namespace Game.Application.UseCases
                 return; 
             }
 
+            // --- VSAI MODU: pathway level'inden bağımsız, sabit platform ---
+            if (savedMode == "VsAI")
+            {
+                SpawnVsAIBoard();
+                return;
+            }
+
             // --- PATHWAY / PRACTICE MODU ---
             int selectedLevelIndex = PlayerPrefs.GetInt("SelectedLevelIndex", 1);
-            
-            currentLevelDefinition = Resources.Load<LevelDefinition>($"Levels/Level_{selectedLevelIndex}");
-            if (currentLevelDefinition == null)
+            string selectedWorldID = PlayerPrefs.GetString("SelectedWorldID", "");
+
+            if (worldCatalog != null && worldCatalog.Count > 0)
             {
-                currentLevelDefinition = Resources.Load<LevelDefinition>($"Levels/Level_{selectedLevelIndex:D2}");
+                int worldIdx = worldCatalog.IndexOf(selectedWorldID);
+                currentWorld = worldCatalog.Get(Mathf.Max(0, worldIdx));
+                currentLevelDefinition = currentWorld.GetLevel(selectedLevelIndex);
+            }
+            else
+            {
+                currentLevelDefinition = Resources.Load<LevelDefinition>($"Levels/Level_{selectedLevelIndex}");
             }
 
             if (currentLevelDefinition != null)
@@ -78,6 +98,7 @@ namespace Game.Application.UseCases
                     var boardPrefab = currentLevelDefinition.boardPrefab;
                     // Instantiate(boardPrefab, boardPrefab.transform.position, boardPrefab.transform.rotation);
                     boardInstance = Instantiate(boardPrefab, boardPrefab.transform.position, boardPrefab.transform.rotation);
+                    if (MapEnvironment.Current != null) MapEnvironment.Current.ApplyToBoard(boardInstance);
                 }
                 else
                 {
@@ -182,17 +203,44 @@ namespace Game.Application.UseCases
 
         private void SpawnMultiplayerBoard()
         {
-            if (defaultMultiplayerBoardPrefab == null)
+            // Host'un lobide seçtiği platform; bulunamazsa eski varsayılana düş
+            int boardIndex = LobbyNetworkState.Instance != null ? LobbyNetworkState.Instance.BoardIndex : 0;
+            BoardDefinition def = boardCatalog != null ? boardCatalog.Get(boardIndex) : null;
+            GameObject prefab = (def != null && def.networkPrefab != null) ? def.networkPrefab : defaultMultiplayerBoardPrefab;
+
+            if (prefab == null)
             {
-                Debug.LogError("[LevelManager] defaultMultiplayerBoardPrefab atanmamış! Lütfen Inspector'dan atayın.");
+                Debug.LogError("[LevelManager] Multiplayer platform prefab'ı bulunamadı!");
                 return;
             }
 
-            var prefab = defaultMultiplayerBoardPrefab;
+            Debug.Log($"[LevelManager] Multiplayer platformu: {prefab.name} (index {boardIndex})");
             GameObject boardInstance = Instantiate(prefab, prefab.transform.position, prefab.transform.rotation);
 
             NetworkObject netObj = boardInstance.GetComponent<NetworkObject>();
-            if (netObj != null) netObj.Spawn(true);     // true: sahne yenilenince (rematch) bu da silinsin
+            if (netObj == null)
+            {
+                Debug.LogError($"[LevelManager] '{prefab.name}' prefab'ının ROOT'unda NetworkObject yok! Platform spawn edilemedi, client göremez.");
+                Destroy(boardInstance);
+                return;
+            }
+            if (MapEnvironment.Current != null) MapEnvironment.Current.ApplyToBoard(boardInstance);
+            netObj.Spawn(true);
+        }
+
+        private void SpawnVsAIBoard()
+        {
+            int boardIdx = PlayerPrefs.GetInt("SelectedBoardIndex", 0);
+            BoardDefinition def = boardCatalog != null ? boardCatalog.Get(boardIdx) : null;
+            if (def == null || def.soloPrefab == null)
+            {
+                Debug.LogError("LevelManager: VsAI için BoardCatalog veya soloPrefab atanmamış!");
+                return;
+            }
+
+            boardInstance = Instantiate(def.soloPrefab, def.soloPrefab.transform.position, def.soloPrefab.transform.rotation);
+            if (MapEnvironment.Current != null) MapEnvironment.Current.ApplyToBoard(boardInstance);
+            if (hudPresenter != null) hudPresenter.HideTimer();
         }
 
         public void RegisterPiecePlaced()
@@ -228,7 +276,8 @@ namespace Game.Application.UseCases
                     StarsEarned = starsEarned,
                     IsTowerCollapsed = isTowerCollapsed,
                     IsTimeUp = isTimeUp,  
-                    ScoreOrTurns = placedPieceCount
+                    ScoreOrTurns = placedPieceCount,
+                    HasNextLevel = currentWorld != null && currentWorld.GetLevel(currentLevelDefinition.levelIndex + 1) != null,
                 };
 
                 hudPresenter.DisplayGameOver(resultData);
@@ -242,8 +291,9 @@ namespace Game.Application.UseCases
 
             PlayerProgress progress = progressRepository.LoadProgress();
             
-            string currentLevelID = $"level_kitchen_{levelIndex:D2}";
-            string nextLevelID = $"level_kitchen_{(levelIndex + 1):D2}";
+            string currentLevelID = currentLevelDefinition.levelID;
+            LevelDefinition nextDef = currentWorld != null ? currentWorld.GetLevel(currentLevelDefinition.levelIndex + 1) : null;
+            string nextLevelID = nextDef != null ? nextDef.levelID : null;
 
             var currentResult = progress.levelResults.Find(r => r.levelID == currentLevelID);
             if (currentResult == null)
@@ -256,7 +306,7 @@ namespace Game.Application.UseCases
                 currentResult.starsEarned = starsEarned;
             }
 
-            if (starsEarned > 0)
+            if (starsEarned > 0 && nextLevelID != null)
             {
                 var nextResult = progress.levelResults.Find(r => r.levelID == nextLevelID);
                 if (nextResult == null)

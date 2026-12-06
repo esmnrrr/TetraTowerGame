@@ -9482,6 +9482,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameInCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 2884639445066478240, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3209708952900529232, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
       propertyPath: audioSource
       value: 
@@ -17996,18 +18000,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3329754707531012036, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
-      propertyPath: goalLine
-      value: 
-      objectReference: {fileID: 1606827055}
-    - target: {fileID: 3329754707531012036, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
-      propertyPath: levelTimer
-      value: 
-      objectReference: {fileID: 1606827054}
-    - target: {fileID: 3329754707531012036, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
-      propertyPath: heightMeter
-      value: 
-      objectReference: {fileID: 1606827056}
-    - target: {fileID: 3329754707531012036, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
       propertyPath: hudPresenter
       value: 
       objectReference: {fileID: 42278338}
@@ -18015,14 +18007,6 @@ PrefabInstance:
       propertyPath: progressRepository
       value: 
       objectReference: {fileID: 1069371194}
-    - target: {fileID: 3329754707531012036, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
-      propertyPath: currentLevelDefinition
-      value: 
-      objectReference: {fileID: 11400000, guid: 45c1e6fafc0c7204d9c89631d8346d57, type: 2}
-    - target: {fileID: 3329754707531012036, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
-      propertyPath: defaultMultiplayerBoardPrefab
-      value: 
-      objectReference: {fileID: 6091875792831205735, guid: b4229e08efa73f6478c1353678823adc, type: 3}
     - target: {fileID: 6183107341431302835, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
       propertyPath: m_Name
       value: LevelManager
@@ -18070,64 +18054,19 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6183107341431302835, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1606827054}
-    - targetCorrespondingSourceObject: {fileID: 6183107341431302835, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1606827056}
-    - targetCorrespondingSourceObject: {fileID: 6183107341431302835, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1606827055}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
---- !u!1 &1606827053 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6183107341431302835, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
+--- !u!114 &1606827054 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6599452366742537837, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
   m_PrefabInstance: {fileID: 1606827052}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1606827054
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1606827053}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fa869c5ca5067d74f80e21b87f60b6e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Application.UseCases.LevelTimer
---- !u!114 &1606827055
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1606827053}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 07f9127d0e34dc24cb3ba0e816b98fa3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.GoalLineView
-  lineMaterial: {fileID: 2100000, guid: 373b60705cca5e649adef0abbd738ab1, type: 2}
-  color: {r: 1, g: 0.85, b: 0.2, a: 0.9}
-  width: 0.008
-  sideMargin: 0.1
---- !u!114 &1606827056
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1606827053}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1629cca5865eb474a9d7a4874c316424, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.Application.UseCases.TowerHeightMeter
-  horizontalMargin: 0.1
-  baselineOffset: 0
 --- !u!1001 &1608977376
 PrefabInstance:
   m_ObjectHideFlags: 0
