@@ -39,19 +39,29 @@ namespace Game.Presentation.UI
         {
             string savedID = PlayerPrefs.GetString("SelectedWorldID", "");
             int index = worldCatalog != null ? worldCatalog.IndexOf(savedID) : 0;
-            SelectWorld(Mathf.Max(0, index));
+            SelectWorld(Mathf.Max(0, index), true);
             SetupFooterButtons();
         }
 
-        private void SelectWorld(int index)
+        private void SelectWorld(int index, bool instant = false)
         {
             if (worldCatalog == null || worldCatalog.Count == 0) return;
 
             currentWorld = worldCatalog.Get(index);
             PlayerPrefs.SetString("SelectedWorldID", currentWorld.worldID);
             PlayerPrefs.Save();
-            UpdateWorldHeader(index);
+            UpdateWorldHeader(index, instant);
             RefreshMapUI();
+        }
+
+        private void UpdateWorldHeader(int index, bool instant)
+        {
+            if (worldTitleText != null)
+                worldTitleText.text = $"WORLD {index + 1} - {currentWorld.displayName.ToUpper()}";
+
+            if (worldTabs == null) return;
+            for (int i = 0; i < worldTabs.Length; i++)
+                if (worldTabs[i] != null) worldTabs[i].SetSelected(i == index, instant);
         }
 
         public void RefreshMapUI()
@@ -87,16 +97,6 @@ namespace Game.Presentation.UI
                 totalStarsText.text = $"{accumulatedStars}/{currentWorld.MaxStars}";
         }
 
-        private void UpdateWorldHeader(int index)
-        {
-            if (worldTitleText != null)
-                worldTitleText.text = $"WORLD {index + 1} - {currentWorld.displayName.ToUpper()}";
-
-            if (worldTabs == null) return;
-            for (int i = 0; i < worldTabs.Length; i++)
-                if (worldTabs[i] != null) worldTabs[i].SetSelected(i == index);
-        }
-
         private void SetupFooterButtons()
         {
             Button[] buttons = { kitchenButton, bathroomButton, livingRoomButton, bedroomButton };
@@ -113,6 +113,14 @@ namespace Game.Presentation.UI
                 buttons[i].onClick.RemoveAllListeners();
                 buttons[i].onClick.AddListener(() => SelectWorld(index));
                 buttons[i].interactable = open;
+
+                if (worldTabs != null && i < worldTabs.Length && worldTabs[i] != null)
+                {
+                    var state = !exists ? WorldTabView.TabState.ComingSoon
+                            : open    ? WorldTabView.TabState.Open
+                                        : WorldTabView.TabState.Locked;
+                    worldTabs[i].SetState(state, exists ? worldCatalog.Get(i).starsToUnlock : 0);
+                }
             }
         }
 

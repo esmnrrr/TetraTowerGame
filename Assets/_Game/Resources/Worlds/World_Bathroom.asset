@@ -15,6 +15,6 @@ MonoBehaviour:
   worldID: world_bathroom
   displayName: Bathroom
   sceneName: Map_Bathroom
-  starsToUnlock: 0
+  starsToUnlock: 3
   levels:
   - {fileID: 11400000, guid: 719c0e4279cebbf40ba70115eb217a93, type: 2}
