@@ -3,6 +3,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Game.Domain.Progression;
+using UnityEngine.SceneManagement;
+using Game.Infrastructure.Net;
 
 namespace Game.Presentation.UI
 {
@@ -15,6 +17,7 @@ namespace Game.Presentation.UI
         [SerializeField] private TMP_Text titleText;
         [SerializeField] private TMP_Text bodyText;
         [SerializeField] private Button startButton;
+        [SerializeField] private Button backButton;
 
         [Header("Sadece ilk oyunda gösterilir")]
         [SerializeField, TextArea(2, 4)] private string firstTimeControls;
@@ -24,6 +27,7 @@ namespace Game.Presentation.UI
         private void Awake()
         {
             startButton.onClick.AddListener(Hide);
+            if (backButton != null) backButton.onClick.AddListener(BackToMap);
             root.SetActive(false);
         }
 
@@ -58,6 +62,18 @@ namespace Game.Presentation.UI
                 sb.AppendLine().AppendLine(firstTimeControls);
 
             return sb.ToString();
+        }
+
+        private void BackToMap()
+        {
+            showing = false;                 // OnDestroy tekrar timeScale'e dokunmasın
+            Time.timeScale = 1f;
+
+            PlayerPrefs.SetInt("OpenPathwayOnMenu", 1);   // menü doğrudan harita ekranında açılsın
+            PlayerPrefs.Save();
+
+            NetworkTeardown.ShutdownAndDestroy();
+            SceneManager.LoadScene("MainMenu");
         }
 
         private void Hide()

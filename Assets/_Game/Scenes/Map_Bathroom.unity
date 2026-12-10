@@ -2079,6 +2079,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1030987317, guid: abc00000000005935026503463577137, type: 3}
   m_PrefabInstance: {fileID: 398406428}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &433992314 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8378827205840578919, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
+  m_PrefabInstance: {fileID: 837945160}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1001 &434418790
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11967,6 +11978,10 @@ PrefabInstance:
       propertyPath: titleText
       value: 
       objectReference: {fileID: 169441611}
+    - target: {fileID: 9082177188252696847, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
+      propertyPath: backButton
+      value: 
+      objectReference: {fileID: 433992314}
     - target: {fileID: 9082177188252696847, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
       propertyPath: startButton
       value: 
