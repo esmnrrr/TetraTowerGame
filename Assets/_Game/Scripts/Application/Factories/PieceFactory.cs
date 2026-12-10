@@ -67,6 +67,7 @@ namespace Game.Application.Factories
                 if (surface != null) coll.sharedMaterial = surface;
             }
 
+            realPiece.AddComponent<PieceContactTracker>();
             return realPiece;
         }
     }

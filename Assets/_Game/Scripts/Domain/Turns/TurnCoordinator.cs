@@ -458,6 +458,17 @@ namespace Game.Domain.Turns
                     {
                         levelManager.RegisterPiecePlaced();
 
+                        int lost = levelManager.LostPieceCount;
+                        Debug.Log($"[Kule] bırakılan={levelManager.PlacedPieceCount} kayıp={lost}");
+
+                        if (collapseEvaluator != null && lost > collapseEvaluator.practiceAllowedDrops)
+                        {
+                            currentState = TurnState.GameOver;
+                            Debug.Log("OYUN BİTTİ! Çok fazla parça kayboldu.");
+                            levelManager.EvaluateAndFinishLevel(isTowerCollapsed: true);
+                            return;
+                        }
+
                         if (levelManager.IsGoalReached())
                         {
                             currentState = TurnState.GameOver;

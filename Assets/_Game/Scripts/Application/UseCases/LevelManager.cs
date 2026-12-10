@@ -27,6 +27,9 @@ namespace Game.Application.UseCases
         // Dışarıdan okunduğunda doğrudan private değişkeni döndürmeli
         public int PlacedPieceCount => placedPieceCount;
         public int DroppedPieceCount => droppedPieceCount;
+        /// Platforma bağlı olmayan parça sayısı (kill zone'a düşenler + masada/yerde duranlar).
+        public int LostPieceCount =>
+            Mathf.Max(0, placedPieceCount - PieceSupportCounter.CountSupported(boardInstance));
 
         public LevelTimer levelTimer;
         public float SecondsLeft =>
@@ -270,7 +273,7 @@ namespace Game.Application.UseCases
             int starsEarned = 0;
             if (!isTowerCollapsed && !isTimeUp)
             {
-                starsEarned = StarEvaluator.EvaluateStars(currentLevelDefinition, IsGoalReached(), droppedPieceCount, SecondsLeft);
+                starsEarned = StarEvaluator.EvaluateStars(currentLevelDefinition, IsGoalReached(), LostPieceCount, SecondsLeft);
             }
 
             SaveLevelProgress(currentLevelDefinition.levelIndex, starsEarned);

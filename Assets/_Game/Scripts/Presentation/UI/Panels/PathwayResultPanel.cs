@@ -25,6 +25,7 @@ namespace Game.Presentation.UI.Panels
         [Header("Navigation Buttons")]
         public Button mapButton;       // Back / Haritaya Dön putonu
         public Button nextLevelButton; // Next / Sonraki Bölüm butonu
+        public Button retryButton;     // Tekrar dene
 
         public override void ShowResult(GameResultData data)
         {
@@ -74,7 +75,14 @@ namespace Game.Presentation.UI.Panels
                 mapButton.onClick.AddListener(OnBackToMapClicked);
             }
 
-            // 4. Next (Sonraki Bölüm) Butonu Dinleyicisi
+            // 4. Retry (Tekrar Dene) Butonu Dinleyicisi
+            if (retryButton != null)
+            {
+                retryButton.onClick.RemoveAllListeners();
+                retryButton.onClick.AddListener(OnRetryClicked);
+            }
+
+            // 5. Next (Sonraki Bölüm) Butonu Dinleyicisi
             if (nextLevelButton != null)
             {
                 bool canGoNext = !data.IsTowerCollapsed && actualStars > 0 && data.HasNextLevel;
@@ -107,6 +115,12 @@ namespace Game.Presentation.UI.Panels
             
             // Animasyon biter bitmez kesin olarak 1.3 boyutuna sabitler
             starTransform.localScale = finalScale;
+        }
+
+        private void OnRetryClicked()
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
         private void OnBackToMapClicked()

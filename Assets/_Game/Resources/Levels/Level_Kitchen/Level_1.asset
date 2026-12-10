@@ -21,6 +21,7 @@ MonoBehaviour:
   piecePool:
   - {fileID: 11400000, guid: 07de7e550d119fc4491fad6667534260, type: 2}
   - {fileID: 11400000, guid: 3999f99c7db130a4495bf6080bc2dc0c, type: 2}
+  hint: iughuihuihu
   goalType: 0
   targetPieceCount: 4
   targetHeight: 0.8
