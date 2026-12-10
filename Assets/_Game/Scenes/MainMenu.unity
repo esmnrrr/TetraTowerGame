@@ -768,7 +768,7 @@ GameObject:
   - component: {fileID: 41401693}
   - component: {fileID: 41401692}
   m_Layer: 5
-  m_Name: World 1
+  m_Name: World Name
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15056,6 +15056,7 @@ GameObject:
   - component: {fileID: 791286926}
   - component: {fileID: 791286925}
   - component: {fileID: 791286928}
+  - component: {fileID: 791286929}
   m_Layer: 5
   m_Name: Living Room
   m_TagString: Untagged
@@ -15181,6 +15182,22 @@ MonoBehaviour:
   m_EffectColor: {r: 0.9607843, g: 0.93333334, b: 0.8627451, a: 0.5}
   m_EffectDistance: {x: 2, y: -2}
   m_UseGraphicAlpha: 0
+--- !u!114 &791286929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 791286923}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9132dc80c8467a44b90ac6106544073, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.WorldTabView
+  visual: {fileID: 1717152450}
+  selectedMark: {fileID: 0}
+  liftPixels: 16
+  speed: 14
 --- !u!1001 &791938754
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20311,6 +20328,12 @@ MonoBehaviour:
   bathroomButton: {fileID: 1362342753}
   livingRoomButton: {fileID: 791286925}
   bedroomButton: {fileID: 1956113779}
+  worldTabs:
+  - {fileID: 1728687836}
+  - {fileID: 1362342757}
+  - {fileID: 791286929}
+  - {fileID: 1956113783}
+  worldTitleText: {fileID: 1450506116}
   progressRepository: {fileID: 1477960247}
 --- !u!1001 &1034701853
 PrefabInstance:
@@ -25861,6 +25884,7 @@ GameObject:
   - component: {fileID: 1362342754}
   - component: {fileID: 1362342753}
   - component: {fileID: 1362342756}
+  - component: {fileID: 1362342757}
   m_Layer: 5
   m_Name: Bathroom
   m_TagString: Untagged
@@ -25986,6 +26010,22 @@ MonoBehaviour:
   m_EffectColor: {r: 0.9607843, g: 0.93333334, b: 0.8627451, a: 0.5}
   m_EffectDistance: {x: 2, y: -2}
   m_UseGraphicAlpha: 0
+--- !u!114 &1362342757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1362342751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9132dc80c8467a44b90ac6106544073, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.WorldTabView
+  visual: {fileID: 1794866023}
+  selectedMark: {fileID: 0}
+  liftPixels: 16
+  speed: 14
 --- !u!1001 &1366874888
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32589,6 +32629,7 @@ GameObject:
   - component: {fileID: 1728687833}
   - component: {fileID: 1728687832}
   - component: {fileID: 1728687835}
+  - component: {fileID: 1728687836}
   m_Layer: 5
   m_Name: Kitchen
   m_TagString: Untagged
@@ -32714,6 +32755,22 @@ MonoBehaviour:
   m_EffectColor: {r: 0.9607843, g: 0.93333334, b: 0.8627451, a: 0.5}
   m_EffectDistance: {x: 2, y: -2}
   m_UseGraphicAlpha: 0
+--- !u!114 &1728687836
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1728687830}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9132dc80c8467a44b90ac6106544073, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.WorldTabView
+  visual: {fileID: 794646023}
+  selectedMark: {fileID: 0}
+  liftPixels: 20
+  speed: 14
 --- !u!1 &1728944207
 GameObject:
   m_ObjectHideFlags: 0
@@ -36604,6 +36661,7 @@ GameObject:
   - component: {fileID: 1956113780}
   - component: {fileID: 1956113779}
   - component: {fileID: 1956113782}
+  - component: {fileID: 1956113783}
   m_Layer: 5
   m_Name: Bedroom
   m_TagString: Untagged
@@ -36729,6 +36787,22 @@ MonoBehaviour:
   m_EffectColor: {r: 0.9607843, g: 0.93333334, b: 0.8627451, a: 0.5}
   m_EffectDistance: {x: 2, y: -2}
   m_UseGraphicAlpha: 0
+--- !u!114 &1956113783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1956113777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9132dc80c8467a44b90ac6106544073, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.WorldTabView
+  visual: {fileID: 635917137}
+  selectedMark: {fileID: 0}
+  liftPixels: 16
+  speed: 14
 --- !u!1001 &1958864128
 PrefabInstance:
   m_ObjectHideFlags: 0

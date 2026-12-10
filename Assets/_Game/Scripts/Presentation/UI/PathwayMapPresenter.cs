@@ -24,6 +24,11 @@ namespace Game.Presentation.UI
         public Button bathroomButton;
         public Button livingRoomButton;
         public Button bedroomButton;
+        [Tooltip("Footer butonlarıyla aynı sırada: Kitchen, Bathroom, Living, Bedroom")]
+        public WorldTabView[] worldTabs;
+
+        [Header("Header")]
+        public TMP_Text worldTitleText;
 
         [Header("Save Repository")]
         public ProgressRepository progressRepository;
@@ -45,6 +50,7 @@ namespace Game.Presentation.UI
             currentWorld = worldCatalog.Get(index);
             PlayerPrefs.SetString("SelectedWorldID", currentWorld.worldID);
             PlayerPrefs.Save();
+            UpdateWorldHeader(index);
             RefreshMapUI();
         }
 
@@ -79,6 +85,16 @@ namespace Game.Presentation.UI
 
             if (totalStarsText != null)
                 totalStarsText.text = $"{accumulatedStars}/{currentWorld.MaxStars}";
+        }
+
+        private void UpdateWorldHeader(int index)
+        {
+            if (worldTitleText != null)
+                worldTitleText.text = $"WORLD {index + 1} - {currentWorld.displayName.ToUpper()}";
+
+            if (worldTabs == null) return;
+            for (int i = 0; i < worldTabs.Length; i++)
+                if (worldTabs[i] != null) worldTabs[i].SetSelected(i == index);
         }
 
         private void SetupFooterButtons()
