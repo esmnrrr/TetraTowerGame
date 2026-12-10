@@ -29,6 +29,10 @@ namespace Game.Application.UseCases
         [Header("Her zaman açık map efektleri (opsiyonel)")]
         [SerializeField] private GameObject[] alwaysOnEffects;
 
+        [Header("Briefing")]
+        [SerializeField, TextArea(1, 3)] private string ruleHint;
+        public string RuleHint => ruleHint;
+
         private void Awake()
         {
             Current = this;   // Awake, tüm Start'lardan önce çalışır

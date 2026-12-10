@@ -17,10 +17,11 @@ MonoBehaviour:
   levelIndex: 1
   displayName: "B\xF6l\xFCm 1 - Mutfak"
   boardPrefab: {fileID: 2834895854372765762, guid: e67032a865c83b2418a1c02ef6c60b14, type: 3}
-  environmentEffectPrefab: {fileID: 0}
+  environmentEffectPrefab: {fileID: 2341962689301986593, guid: 1d19381a8bd21f742b6dd6ec88008497, type: 3}
   piecePool:
   - {fileID: 11400000, guid: 07de7e550d119fc4491fad6667534260, type: 2}
   - {fileID: 11400000, guid: 34c7e14bd2b135548ab74b5aab6de254, type: 2}
+  hint: Steam blows from the side.
   goalType: 0
   targetPieceCount: 4
   targetHeight: 0.8

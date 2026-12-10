@@ -24,6 +24,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1790986caae051d40a5f8ce3fb4dd0ac, type: 2}
   - {fileID: 11400000, guid: 544ce2cd188524e44889f5091af944f5, type: 2}
   - {fileID: 11400000, guid: 6b9d3bad4a66a3149b2622dab76e58f0, type: 2}
+  hint: Wind pushes your pieces.
   goalType: 0
   targetPieceCount: 7
   targetHeight: 5

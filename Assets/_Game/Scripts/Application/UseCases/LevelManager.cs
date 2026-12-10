@@ -39,6 +39,9 @@ namespace Game.Application.UseCases
         private ILevelGoal goal;
         private GameObject boardInstance;
 
+        [Header("Briefing")]
+        public LevelBriefingView briefingView;
+
         [Header("Worlds")]
         public WorldCatalog worldCatalog;
         private WorldDefinition currentWorld;
@@ -117,6 +120,11 @@ namespace Game.Application.UseCases
                     SetupTimer();
                     ApplyPiecePool();
                     SetupGoal();
+                    if (briefingView != null)
+                    {
+                        string rule = MapEnvironment.Current != null ? MapEnvironment.Current.RuleHint : null;
+                        briefingView.Show(currentLevelDefinition, rule);
+                    }
                 }
                 else if (hudPresenter != null)
                 {

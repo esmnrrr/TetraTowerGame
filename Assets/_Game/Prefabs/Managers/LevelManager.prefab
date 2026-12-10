@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6599452366742537837}
   - component: {fileID: 6011400139359890038}
   - component: {fileID: 4724795452795879839}
+  - component: {fileID: 9082177188252696847}
   m_Layer: 0
   m_Name: LevelManager
   m_TagString: Untagged
@@ -55,6 +56,7 @@ MonoBehaviour:
   levelTimer: {fileID: 6599452366742537837}
   heightMeter: {fileID: 6011400139359890038}
   goalLine: {fileID: 4724795452795879839}
+  briefingView: {fileID: 9082177188252696847}
   worldCatalog: {fileID: 11400000, guid: ab96df609958b9c428eba0a15d3622b2, type: 2}
 --- !u!114 &6599452366742537837
 MonoBehaviour:
@@ -98,3 +100,21 @@ MonoBehaviour:
   color: {r: 1, g: 0.85, b: 0.2, a: 0.9}
   width: 0.008
   sideMargin: 0.1
+--- !u!114 &9082177188252696847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6183107341431302835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cae32723304defd44915f6438b97698e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.LevelBriefingView
+  root: {fileID: 0}
+  titleText: {fileID: 0}
+  bodyText: {fileID: 0}
+  startButton: {fileID: 0}
+  firstTimeControls: "Move: Mouse   \nLeft Click: Hold/Drop\nRotate: Mouse Wheel
+    \nESC: Pause"

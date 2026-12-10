@@ -999,6 +999,44 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 167729455}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &169441610 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8138326286236720467, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
+  m_PrefabInstance: {fileID: 837945160}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &169441611 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 175810244229806110, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
+  m_PrefabInstance: {fileID: 837945160}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &169441612 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8239175647415960119, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
+  m_PrefabInstance: {fileID: 837945160}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &169441613 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7963156929932134439, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
+  m_PrefabInstance: {fileID: 837945160}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &169895257
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11917,6 +11955,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9082177188252696847, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
+      propertyPath: root
+      value: 
+      objectReference: {fileID: 169441613}
+    - target: {fileID: 9082177188252696847, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
+      propertyPath: bodyText
+      value: 
+      objectReference: {fileID: 169441612}
+    - target: {fileID: 9082177188252696847, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
+      propertyPath: titleText
+      value: 
+      objectReference: {fileID: 169441611}
+    - target: {fileID: 9082177188252696847, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
+      propertyPath: startButton
+      value: 
+      objectReference: {fileID: 169441610}
+    - target: {fileID: 9082177188252696847, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
+      propertyPath: firstTimeControls
+      value: 'Wet floor: pieces slideeee'
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13665,6 +13723,7 @@ MonoBehaviour:
   boardDarken: 0.8
   alwaysOnEffects:
   - {fileID: 2341962689301986593, guid: 1d19381a8bd21f742b6dd6ec88008497, type: 3}
+  ruleHint: 'Wet floor: pieces slide'
 --- !u!4 &2063499409
 Transform:
   m_ObjectHideFlags: 0

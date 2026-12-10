@@ -16,7 +16,7 @@ namespace Game.Domain.Progression
         [Header("Identity")]
         public string levelID = "level_world1_01";
         public string worldID = "world_1_classic";
-        public int levelIndex = 1; // 1, 2, 3...
+        public int levelIndex = 1; 
         public string displayName = "Bölüm 1 - İlk Denge";
 
         [Header("Board & Rules")]
@@ -26,6 +26,9 @@ namespace Game.Domain.Progression
         
         [Tooltip("Bu seviyede çıkabilecek parça havuzu")]
         public List<PieceDefinition> piecePool;
+
+        [Header("Briefing")]
+        [TextArea(2, 4)] public string hint;
 
         [Header("Objectives")]
         public LevelGoalType goalType = LevelGoalType.ReachPieceCount;
