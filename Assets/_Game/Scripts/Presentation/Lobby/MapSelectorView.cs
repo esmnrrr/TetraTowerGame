@@ -8,6 +8,8 @@ namespace Game.Presentation.Lobby
     /// <summary>Host sekmesindeki 4 harita ikonu: açık olan seçilebilir, kilitli olanlar tıklanmaz.</summary>
     public class MapSelectorView : MonoBehaviour
     {
+        public event Action<int> SelectionChanged;
+
         [Serializable]
         private class Slot
         {
@@ -43,6 +45,7 @@ namespace Game.Presentation.Lobby
             SelectedIndex = index;
             for (int i = 0; i < slots.Length; i++)
                 slots[i].selectedMark.SetActive(i == index);
+            SelectionChanged?.Invoke(index);
         }
     }
 }

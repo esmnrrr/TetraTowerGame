@@ -57,7 +57,7 @@ namespace Game.Presentation.UI
         private void UpdateWorldHeader(int index, bool instant)
         {
             if (worldTitleText != null)
-                worldTitleText.text = $"WORLD {index + 1} - {currentWorld.displayName.ToUpper()}";
+                worldTitleText.text = $"WORLD {index + 1} - {currentWorld.displayName}";
 
             if (worldTabs == null) return;
             for (int i = 0; i < worldTabs.Length; i++)

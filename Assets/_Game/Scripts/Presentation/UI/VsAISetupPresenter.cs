@@ -16,10 +16,29 @@ namespace Game.Presentation.UI
         [SerializeField] private MapSelectorView mapSelector;
         [SerializeField] private BoardSelectorView boardSelector;
         [SerializeField] private Button startButton;
+        [SerializeField] private Image backdrop;
 
         private void Awake()
         {
             startButton.onClick.AddListener(StartGame);
+        }
+
+        private void Start()
+        {
+            mapSelector.SelectionChanged += UpdateBackdrop;
+            UpdateBackdrop(mapSelector.SelectedIndex);   // ilk değer
+        }
+
+        private void OnDestroy()
+        {
+            if (mapSelector != null) mapSelector.SelectionChanged -= UpdateBackdrop;
+        }
+
+        private void UpdateBackdrop(int index)
+        {
+            MapEntry map = mapCatalog.Get(index);
+            if (backdrop != null && map != null && map.preview != null)
+                backdrop.sprite = map.preview;
         }
 
         private void StartGame()
