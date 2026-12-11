@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: World_Kitchen
   m_EditorClassIdentifier: Assembly-CSharp::Game.Domain.Progression.WorldDefinition
   worldID: world_kitchen
-  displayName: Kitchen
+  displayName: "K\u0131tchen"
   sceneName: Map_Kitchen
   starsToUnlock: 0
   levels:

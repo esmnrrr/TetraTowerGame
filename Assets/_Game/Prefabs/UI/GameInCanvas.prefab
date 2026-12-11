@@ -792,8 +792,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4292865522
-  m_fontColor: {r: 0.9490197, g: 0.9294118, b: 0.8745099, a: 1}
+    rgba: 4294956671
+  m_fontColor: {r: 0.49803922, g: 0.8392157, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -9392,8 +9392,8 @@ MonoBehaviour:
   label: {fileID: 7375926276646880255}
   myTurnText: YOUR TURN
   waitText: WAIT...
-  myTurnColor: {r: 0.18039216, g: 0.8, b: 0.44313726, a: 1}
-  waitColor: {r: 0.74509805, g: 0.74509805, b: 0.74509805, a: 1}
+  myTurnColor: {r: 0.49803922, g: 0.8392157, b: 1, a: 1}
+  waitColor: {r: 1, g: 0.7019608, b: 0.41960785, a: 1}
 --- !u!1 &6388559370844424216
 GameObject:
   m_ObjectHideFlags: 0
