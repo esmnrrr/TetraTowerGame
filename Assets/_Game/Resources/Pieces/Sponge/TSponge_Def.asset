@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a0d3d989fe6166740967c92e87e553e0, type: 3}
-  m_Name: LSponge_Def
+  m_Name: TSponge_Def
   m_EditorClassIdentifier: Assembly-CSharp::Game.Domain.Pieces.PieceDefinition
-  ID: l_sponge
-  DisplayName: Sponge L
-  Prefab: {fileID: 2954904885454810904, guid: ef613cc500e2ddc4893867e4e13ea401, type: 3}
+  ID: t_block
+  DisplayName: T Block
+  Prefab: {fileID: 245985387413412794, guid: 02d5822d184411d49ad3d97ca4b9e6fb, type: 3}
   Mass: 4
   PhysicsMaterial: {fileID: 13400000, guid: b1d1c3daf7ef8e24fa1b3293c68607a5, type: 2}
-  Icon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  IgnoreMapSurface: 1
+  Icon: {fileID: -4376323865123632349, guid: d105c27b786a2934c9564571fd9c3a9d, type: 3}
+  IgnoreMapSurface: 0

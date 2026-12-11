@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0d3d989fe6166740967c92e87e553e0, type: 3}
+  m_Name: OSponge_Def
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Domain.Pieces.PieceDefinition
+  ID: o_sponge
+  DisplayName: Sponge O
+  Prefab: {fileID: 2933322347090786305, guid: c3a7bf4856fb791469e7a381512e48c1, type: 3}
+  Mass: 4
+  PhysicsMaterial: {fileID: 13400000, guid: b1d1c3daf7ef8e24fa1b3293c68607a5, type: 2}
+  Icon: {fileID: -3545492453263347647, guid: a7184d176d1de6b4496c4d6847ffc776, type: 3}
+  IgnoreMapSurface: 1

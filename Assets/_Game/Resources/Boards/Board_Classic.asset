@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Board_Classic
   m_EditorClassIdentifier: Assembly-CSharp::Game.Domain.Boards.BoardDefinition
   displayName: Classic
-  icon: {fileID: 0}
+  icon: {fileID: -6966661214554030224, guid: 9f3a19aa00fa6184b8e8aef1c9175ac7, type: 3}
   unlocked: 1
   soloPrefab: {fileID: 2834895854372765762, guid: e67032a865c83b2418a1c02ef6c60b14, type: 3}
   networkPrefab: {fileID: 6091875792831205735, guid: b4229e08efa73f6478c1353678823adc, type: 3}
