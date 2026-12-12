@@ -11,6 +11,8 @@ namespace Game.Presentation.UI
         [SerializeField] private float sideMargin = 0.1f;
 
         private LineRenderer line;
+        [SerializeField] private Color reachedColor = new Color(0.3f, 1f, 0.4f, 1f);
+        private bool reached;
 
         public void Show(Bounds board, float y)
         {
@@ -28,12 +30,20 @@ namespace Game.Presentation.UI
             line.sharedMaterial = lineMaterial;
             line.widthMultiplier = 1f;
             line.startWidth = line.endWidth = width;
+            reached = false;
             line.startColor = line.endColor = color;
 
             float half = board.extents.x + sideMargin;
             line.SetPosition(0, new Vector3(board.center.x - half, y, board.center.z));
             line.SetPosition(1, new Vector3(board.center.x + half, y, board.center.z));
             line.enabled = true;
+        }
+
+        public void SetReached(bool value)
+        {
+            if (line == null || reached == value) return;
+            reached = value;
+            line.startColor = line.endColor = value ? reachedColor : color;
         }
 
         public void Hide() { if (line != null) line.enabled = false; }
