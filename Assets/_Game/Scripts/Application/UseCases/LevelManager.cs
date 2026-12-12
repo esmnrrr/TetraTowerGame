@@ -6,7 +6,6 @@ using Game.Domain.Turns;
 using Unity.Netcode;
 using Game.Domain.Boards;
 using Game.Infrastructure.Net;
-using Game.Presentation.Audio;
 
 namespace Game.Application.UseCases
 {
@@ -41,7 +40,6 @@ namespace Game.Application.UseCases
         public GoalLineView goalLine;
 
         private ILevelGoal goal;
-        private bool goalWasReached;
         private GameObject boardInstance;
         private GameObject environmentEffectInstance;
 
@@ -205,14 +203,7 @@ namespace Game.Application.UseCases
         {
             if (goal == null || hudPresenter == null) return;
             hudPresenter.SetGoalProgress(goal.ProgressText);
-
-            bool reached = goal.IsReached();
-            if (reached && !goalWasReached)
-            {
-                SfxPlayer.Play(Sfx.StarPop);              
-            }
-            goalWasReached = reached;
-            if (goalLine != null) goalLine.SetReached(reached);
+            Debug.Log($"[Goal] {goal.ProgressText}");
         }
         public void ApplyPiecePool()
         {
