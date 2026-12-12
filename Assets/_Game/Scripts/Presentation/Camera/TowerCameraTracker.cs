@@ -13,6 +13,8 @@ namespace Game.Presentation.Camera
         public float smoothSpeed = 3f;
 
         private float initialY;
+        private GameObject[] cachedPieces = System.Array.Empty<GameObject>();
+        private float nextRefresh;
 
         private void Start()
         {
@@ -22,8 +24,12 @@ namespace Game.Presentation.Camera
 
         private void LateUpdate()
         {
-            // Sahnede "Piece" etiketine sahip tüm objeleri bul
-            GameObject[] pieces = GameObject.FindGameObjectsWithTag("Piece");
+            if (Time.time >= nextRefresh)
+            {
+                cachedPieces = GameObject.FindGameObjectsWithTag("Piece");
+                nextRefresh = Time.time + 0.25f;
+            }
+            GameObject[] pieces = cachedPieces;
             
             if (pieces.Length == 0) return;
 
@@ -32,6 +38,7 @@ namespace Game.Presentation.Camera
 
             foreach (GameObject piece in pieces)
             {
+                if (piece == null) continue;
                 // BUG FIX: Eğer bu obje farenin ucunda gezen hayalet (Ghost) parçaysa VEYA 
                 // henüz bırakılmamış/isKinematic olan bir parçaysa bunu kamera takibine ALMA!
                 Rigidbody rb = piece.GetComponentInParent<Rigidbody>();

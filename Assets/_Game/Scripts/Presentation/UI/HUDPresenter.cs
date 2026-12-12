@@ -17,6 +17,7 @@ namespace Game.Presentation.UI
         [Header("Services & Controllers")]
         public PieceSelectionService selectionService;        
         public PiecePlacementController placementController;
+        public Game.Presentation.Camera.CameraShake cameraShake;
 
         [Header("Selection UI Elements")]
         public GameObject selectionPanel;
@@ -46,7 +47,7 @@ namespace Game.Presentation.UI
 
         public IReadOnlyList<PieceDefinition> CurrentOptions => currentOptions;
 
-        [Header("Game Over Strategy Panels (Strateji Panelleri)")]
+        [Header("Game Over Strategy Panels")]
         [Tooltip("Sahnede üzerine ilgili scriptler takılmış olan Container objelerini buraya sürükle")]
         public PathwayResultPanel pathwayPanel;
         public VsAIResultPanel vsAIPanel;
@@ -238,6 +239,8 @@ namespace Game.Presentation.UI
                 AudioSource audio = GetComponent<AudioSource>();
                 if (audio != null && gameOverSound != null) audio.PlayOneShot(gameOverSound);
             }
+
+            if (cameraShake != null && resultData.IsTowerCollapsed) cameraShake.Shake(0.4f, 0.012f);
 
             // 3. Mevcut panelleri kapat
             if (pathwayPanel != null) pathwayPanel.HidePanel();
