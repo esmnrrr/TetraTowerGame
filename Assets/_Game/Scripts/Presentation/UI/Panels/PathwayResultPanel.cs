@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine.SceneManagement;
 using Game.Domain.Turns;
 using Game.Infrastructure.Net;
+using Game.Presentation.Audio;
 
 namespace Game.Presentation.UI.Panels
 {
@@ -44,6 +45,8 @@ namespace Game.Presentation.UI.Panels
             {
                 scoreText.text = $"SCORE: {data.ScoreOrTurns}";
             }
+
+            if (!data.IsTowerCollapsed && !data.IsTimeUp) SfxPlayer.Play(Sfx.LevelComplete);
 
             // 2. Yıldız Mantığı
             int actualStars = data.IsTowerCollapsed ? 0 : data.StarsEarned;
@@ -100,6 +103,7 @@ namespace Game.Presentation.UI.Panels
         {
             starTransform.localScale = Vector3.zero;
             yield return new WaitForSeconds(delay);
+            SfxPlayer.Play(Sfx.StarPop, 1f + delay * 0.6f);   // her yıldız bir öncekinden biraz tizdir
 
             float timer = 0f;
             while (timer < 0.25f)

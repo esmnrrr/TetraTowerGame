@@ -196,7 +196,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: SteamVent
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1729566559472361400, guid: da142d314b5bee84cae2b9eede52cc19, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -220,7 +221,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 5070772602511640407, guid: 863f812b78efbc240b1199285f8c2283, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: ffdbd531767bd054f8920964476fe7bc, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1

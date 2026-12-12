@@ -1328,11 +1328,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!82 &117735762 stripped
-AudioSource:
-  m_CorrespondingSourceObject: {fileID: 3096022377263402820, guid: d16220ae1b0c6324d904d862b365bbf0, type: 3}
-  m_PrefabInstance: {fileID: 42278337}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &118271979
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9375,26 +9370,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 403500151027214506, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
-      propertyPath: audioSource
-      value: 
-      objectReference: {fileID: 117735762}
-    - target: {fileID: 804441170188980021, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
-      propertyPath: audioSource
-      value: 
-      objectReference: {fileID: 117735762}
-    - target: {fileID: 850967433665929498, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
-      propertyPath: audioSource
-      value: 
-      objectReference: {fileID: 117735762}
     - target: {fileID: 1031731935599329700, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 42278338}
-    - target: {fileID: 1033574780791817822, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
-      propertyPath: audioSource
-      value: 
-      objectReference: {fileID: 117735762}
     - target: {fileID: 1379167370035927388, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -9419,10 +9398,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1407054409961344550, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
-      propertyPath: audioSource
-      value: 
-      objectReference: {fileID: 117735762}
     - target: {fileID: 1669871764923666152, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -9467,14 +9442,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameInCanvas
       objectReference: {fileID: 0}
-    - target: {fileID: 3209708952900529232, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
-      propertyPath: audioSource
-      value: 
-      objectReference: {fileID: 117735762}
-    - target: {fileID: 3796171254562369378, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
-      propertyPath: audioSource
-      value: 
-      objectReference: {fileID: 117735762}
     - target: {fileID: 3858637148690386169, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -9555,10 +9522,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5270924717527599743, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
-      propertyPath: audioSource
-      value: 
-      objectReference: {fileID: 117735762}
     - target: {fileID: 5583305426345941461, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -9583,10 +9546,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5798396216291589660, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
-      propertyPath: audioSource
-      value: 
-      objectReference: {fileID: 117735762}
     - target: {fileID: 6176929361136386335, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -9611,10 +9570,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7440848299686431268, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
-      propertyPath: audioSource
-      value: 
-      objectReference: {fileID: 117735762}
     - target: {fileID: 7475353892873452135, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -9727,14 +9682,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 42278338}
-    - target: {fileID: 8826691598714231971, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
-      propertyPath: audioSource
-      value: 
-      objectReference: {fileID: 117735762}
-    - target: {fileID: 9107494523553496612, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
-      propertyPath: audioSource
-      value: 
-      objectReference: {fileID: 117735762}
     - target: {fileID: 9188451724481665308, guid: 51ef3d204b7fb8a49b051176793075db, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

@@ -1007,8 +1007,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.UIButtonJuice
   pressedScale: 0.92
   animationSpeed: 25
-  audioSource: {fileID: 0}
-  clickSound: {fileID: 8300000, guid: 6bd0c898df56eba47b279342a13aeaad, type: 3}
+  clickSound: {fileID: 0}
 --- !u!1001 &47693449
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3027,8 +3026,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.UIButtonJuice
   pressedScale: 0.92
   animationSpeed: 25
-  audioSource: {fileID: 0}
-  clickSound: {fileID: 8300000, guid: 6bd0c898df56eba47b279342a13aeaad, type: 3}
+  clickSound: {fileID: 0}
 --- !u!114 &151389560
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3313,7 +3311,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.UIButtonJuice
   pressedScale: 0.92
   animationSpeed: 25
-  audioSource: {fileID: 0}
   clickSound: {fileID: 8300000, guid: 6bd0c898df56eba47b279342a13aeaad, type: 3}
 --- !u!222 &172615754
 CanvasRenderer:
@@ -3338,9 +3335,9 @@ RectTransform:
   - {fileID: 466372660}
   m_Father: {fileID: 1355846982}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 2.5}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 480, y: -386}
   m_SizeDelta: {x: 400, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &178932334
@@ -4390,9 +4387,9 @@ RectTransform:
   - {fileID: 1192231435}
   m_Father: {fileID: 887451390}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 640, y: -50}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &249376744
@@ -5689,7 +5686,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1112594096876425689, guid: 306c7edf6a5f3354f8c73e7f54a8e7d3, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -7222,9 +7219,9 @@ RectTransform:
   - {fileID: 681310003}
   m_Father: {fileID: 887451390}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 320, y: -50}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &354383068
@@ -7456,8 +7453,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.UIButtonJuice
   pressedScale: 0.92
   animationSpeed: 25
-  audioSource: {fileID: 0}
-  clickSound: {fileID: 8300000, guid: 6bd0c898df56eba47b279342a13aeaad, type: 3}
+  clickSound: {fileID: 0}
 --- !u!1 &365095346
 GameObject:
   m_ObjectHideFlags: 0
@@ -10881,8 +10877,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.UIButtonJuice
   pressedScale: 0.92
   animationSpeed: 25
-  audioSource: {fileID: 0}
-  clickSound: {fileID: 8300000, guid: 6bd0c898df56eba47b279342a13aeaad, type: 3}
+  clickSound: {fileID: 0}
 --- !u!114 &522597439
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12256,8 +12251,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.UIButtonJuice
   pressedScale: 0.92
   animationSpeed: 25
-  audioSource: {fileID: 0}
-  clickSound: {fileID: 8300000, guid: 6bd0c898df56eba47b279342a13aeaad, type: 3}
+  clickSound: {fileID: 0}
 --- !u!114 &623462212
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12958,8 +12952,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.UIButtonJuice
   pressedScale: 0.92
   animationSpeed: 25
-  audioSource: {fileID: 0}
-  clickSound: {fileID: 8300000, guid: 6bd0c898df56eba47b279342a13aeaad, type: 3}
+  clickSound: {fileID: 0}
 --- !u!1001 &650081545
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13344,9 +13337,9 @@ RectTransform:
   - {fileID: 1411911421}
   m_Father: {fileID: 2042934207}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 480, y: -50}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &662197703
@@ -14552,7 +14545,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.UIButtonJuice
   pressedScale: 0.92
   animationSpeed: 25
-  audioSource: {fileID: 0}
   clickSound: {fileID: 8300000, guid: 6bd0c898df56eba47b279342a13aeaad, type: 3}
 --- !u!114 &719155291
 MonoBehaviour:
@@ -16242,8 +16234,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.UIButtonJuice
   pressedScale: 0.92
   animationSpeed: 25
-  audioSource: {fileID: 0}
-  clickSound: {fileID: 8300000, guid: 6bd0c898df56eba47b279342a13aeaad, type: 3}
+  clickSound: {fileID: 0}
 --- !u!1 &811605045
 GameObject:
   m_ObjectHideFlags: 0
@@ -16766,9 +16757,9 @@ RectTransform:
   - {fileID: 1434123165}
   m_Father: {fileID: 887451390}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 480, y: -50}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &831556274
@@ -17915,9 +17906,9 @@ RectTransform:
   - {fileID: 249376743}
   m_Father: {fileID: 1355846982}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 480, y: -154}
   m_SizeDelta: {x: 800, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &887451391
@@ -20244,8 +20235,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.UIButtonJuice
   pressedScale: 0.92
   animationSpeed: 25
-  audioSource: {fileID: 0}
-  clickSound: {fileID: 8300000, guid: 6bd0c898df56eba47b279342a13aeaad, type: 3}
+  clickSound: {fileID: 0}
 --- !u!1 &1011789950
 GameObject:
   m_ObjectHideFlags: 0
@@ -20396,8 +20386,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.UIButtonJuice
   pressedScale: 0.92
   animationSpeed: 25
-  audioSource: {fileID: 0}
-  clickSound: {fileID: 8300000, guid: 6bd0c898df56eba47b279342a13aeaad, type: 3}
+  clickSound: {fileID: 0}
 --- !u!114 &1011922928
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22903,7 +22892,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1117689541
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22920,7 +22909,7 @@ MonoBehaviour:
   mapSelector: {fileID: 887451389}
   boardSelector: {fileID: 2042934206}
   startButton: {fileID: 172615751}
-  backdrop: {fileID: 0}
+  backdrop: {fileID: 283929775}
 --- !u!224 &1117689542
 RectTransform:
   m_ObjectHideFlags: 0
@@ -24240,7 +24229,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 480, y: -312}
+  m_AnchoredPosition: {x: 480, y: -282}
   m_SizeDelta: {x: 600, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1213872854
@@ -24473,9 +24462,9 @@ RectTransform:
   - {fileID: 2127181942}
   m_Father: {fileID: 887451390}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 160, y: -50}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1234859169
@@ -29198,8 +29187,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.UIButtonJuice
   pressedScale: 0.92
   animationSpeed: 25
-  audioSource: {fileID: 0}
-  clickSound: {fileID: 8300000, guid: 6bd0c898df56eba47b279342a13aeaad, type: 3}
+  clickSound: {fileID: 0}
 --- !u!1 &1450506114
 GameObject:
   m_ObjectHideFlags: 0
@@ -30111,8 +30099,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.UIButtonJuice
   pressedScale: 0.92
   animationSpeed: 25
-  audioSource: {fileID: 0}
-  clickSound: {fileID: 8300000, guid: 6bd0c898df56eba47b279342a13aeaad, type: 3}
+  clickSound: {fileID: 0}
 --- !u!1 &1506714080
 GameObject:
   m_ObjectHideFlags: 0
@@ -32118,8 +32105,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.UIButtonJuice
   pressedScale: 0.92
   animationSpeed: 25
-  audioSource: {fileID: 0}
-  clickSound: {fileID: 8300000, guid: 6bd0c898df56eba47b279342a13aeaad, type: 3}
+  clickSound: {fileID: 0}
 --- !u!114 &1619154831
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32670,9 +32656,9 @@ RectTransform:
   - {fileID: 1254590013}
   m_Father: {fileID: 2042934207}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 320, y: -50}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1656134159
@@ -34809,8 +34795,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.UIButtonJuice
   pressedScale: 0.92
   animationSpeed: 25
-  audioSource: {fileID: 0}
-  clickSound: {fileID: 8300000, guid: 6bd0c898df56eba47b279342a13aeaad, type: 3}
+  clickSound: {fileID: 0}
 --- !u!1001 &1742693922
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -35294,8 +35279,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.UIButtonJuice
   pressedScale: 0.92
   animationSpeed: 25
-  audioSource: {fileID: 0}
-  clickSound: {fileID: 8300000, guid: 6bd0c898df56eba47b279342a13aeaad, type: 3}
+  clickSound: {fileID: 0}
 --- !u!114 &1780142499
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35754,8 +35738,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.UIButtonJuice
   pressedScale: 0.92
   animationSpeed: 25
-  audioSource: {fileID: 0}
-  clickSound: {fileID: 8300000, guid: 6bd0c898df56eba47b279342a13aeaad, type: 3}
+  clickSound: {fileID: 0}
 --- !u!114 &1810878003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39821,9 +39804,9 @@ RectTransform:
   - {fileID: 662197702}
   m_Father: {fileID: 1355846982}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 480, y: -270}
   m_SizeDelta: {x: 800, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2042934208
@@ -41308,8 +41291,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.UIButtonJuice
   pressedScale: 0.92
   animationSpeed: 25
-  audioSource: {fileID: 0}
-  clickSound: {fileID: 8300000, guid: 6bd0c898df56eba47b279342a13aeaad, type: 3}
+  clickSound: {fileID: 0}
 --- !u!1 &2137184208
 GameObject:
   m_ObjectHideFlags: 0
