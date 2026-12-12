@@ -219,6 +219,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1174720565}
     - target: {fileID: 6552206959219020946, guid: d16220ae1b0c6324d904d862b365bbf0, type: 3}
+      propertyPath: cameraShake
+      value: 
+      objectReference: {fileID: 673608491}
+    - target: {fileID: 6552206959219020946, guid: d16220ae1b0c6324d904d862b365bbf0, type: 3}
       propertyPath: controlsHint
       value: 
       objectReference: {fileID: 719671401}
@@ -2962,6 +2966,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3bcd4897367f73c4ab19216e2104787e, type: 3}
+--- !u!114 &673608491 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6581297891839763501, guid: 3bcd4897367f73c4ab19216e2104787e, type: 3}
+  m_PrefabInstance: {fileID: 673608490}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48baa61d471eb434b93f6cfc7d4edf9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.Camera.CameraShake
 --- !u!1 &715650532
 GameObject:
   m_ObjectHideFlags: 0
