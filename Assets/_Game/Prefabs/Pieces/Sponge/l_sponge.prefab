@@ -8,6 +8,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -8397062044633406449, guid: cd74686456a18f94387456a9d9adc692, type: 3}
+      propertyPath: impactSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 0dd1d263f246ff94785c66525b854df9, type: 3}
+    - target: {fileID: -8397062044633406449, guid: cd74686456a18f94387456a9d9adc692, type: 3}
+      propertyPath: minImpactVelocity
+      value: 0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 4687220290873292719, guid: cd74686456a18f94387456a9d9adc692, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2070055780

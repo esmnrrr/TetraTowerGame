@@ -12,6 +12,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: t_sponge
       objectReference: {fileID: 0}
+    - target: {fileID: 347495803637295843, guid: 02d5822d184411d49ad3d97ca4b9e6fb, type: 3}
+      propertyPath: impactSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 0dd1d263f246ff94785c66525b854df9, type: 3}
+    - target: {fileID: 347495803637295843, guid: 02d5822d184411d49ad3d97ca4b9e6fb, type: 3}
+      propertyPath: minImpactVelocity
+      value: 0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 586095517382394112, guid: 02d5822d184411d49ad3d97ca4b9e6fb, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

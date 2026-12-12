@@ -60,9 +60,6 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  gameOverPanel: {fileID: 0}
-  scoreText: {fileID: 0}
-  gameOverSound: {fileID: 8300000, guid: a75cb88f4084185428075fdda98667e1, type: 3}
   controlsHint: {fileID: 0}
   roundInfo: {fileID: 0}
   roundInfoText: {fileID: 0}
@@ -70,6 +67,18 @@ MonoBehaviour:
   pauseContainer: {fileID: 0}
   settingsPanel: {fileID: 0}
   pauseMainCard: {fileID: 0}
+  pauseRestartButton: {fileID: 0}
+  pauseSurrenderButton: {fileID: 0}
+  selectionCanvasGroup: {fileID: 0}
+  highlightController: {fileID: 0}
+  pathwayPanel: {fileID: 0}
+  vsAIPanel: {fileID: 0}
+  multiplayerPanel: {fileID: 0}
+  gameOverSound: {fileID: 8300000, guid: a75cb88f4084185428075fdda98667e1, type: 3}
+  settingsBackButton: {fileID: 0}
+  turnIndicator: {fileID: 0}
+  timerView: {fileID: 0}
+  goalText: {fileID: 0}
 --- !u!82 &3096022377263402820
 AudioSource:
   m_ObjectHideFlags: 0
@@ -79,7 +88,7 @@ AudioSource:
   m_GameObject: {fileID: 364353466054654662}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 5070772602511640407, guid: 863f812b78efbc240b1199285f8c2283, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0

@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 1337955102018929249}
   - component: {fileID: 1569670946225142785}
   - component: {fileID: 2711457828892377598}
+  - component: {fileID: 4054556771167449974}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -156,6 +157,7 @@ MonoBehaviour:
   placementController: {fileID: 8139826795347080884}
   settleDetector: {fileID: 3331193199227617916}
   collapseEvaluator: {fileID: 0}
+  levelTimer: {fileID: 0}
 --- !u!82 &1569670946225142785
 AudioSource:
   m_ObjectHideFlags: 0
@@ -268,3 +270,22 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   hud: {fileID: 0}
   coordinator: {fileID: 1337955102018929249}
+--- !u!114 &4054556771167449974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 269404461133429961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4762be13c29319b419e080339deca834, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Infrastructure.Net.GhostSync
+  ShowTopMostFoldoutHeaderGroup: 1
+  placement: {fileID: 8139826795347080884}
+  coordinator: {fileID: 1337955102018929249}
+  opponentView: {fileID: 0}
+  sendRate: 15
+  hud: {fileID: 0}
+  hideSelectionDelay: 0.8

@@ -16,25 +16,25 @@ MonoBehaviour:
   - id: 0
     clips:
     - {fileID: 8300000, guid: 6bd0c898df56eba47b279342a13aeaad, type: 3}
-    volume: 0
+    volume: 1
     pitchRange: {x: 0.95, y: 1.05}
   - id: 1
     clips:
     - {fileID: 8300000, guid: ff0324f072f5f10409a5e0062f856821, type: 3}
-    volume: 0
-    pitchRange: {x: 0, y: 0}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
   - id: 2
     clips:
     - {fileID: 8300000, guid: faec7eae6546df3468c3253425ab8854, type: 3}
-    volume: 0
-    pitchRange: {x: 0, y: 0}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
   - id: 3
     clips:
     - {fileID: 8300000, guid: ef6286ea6f5262e449886582785ea388, type: 3}
-    volume: 0
-    pitchRange: {x: 0, y: 0}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
   - id: 4
     clips:
     - {fileID: 8300000, guid: 588f3f7b2f3eab047a3480724466af46, type: 3}
-    volume: 0
-    pitchRange: {x: 0, y: 0}
+    volume: 1
+    pitchRange: {x: 1, y: 1}

@@ -41,6 +41,7 @@ namespace Game.Application.UseCases
 
         private ILevelGoal goal;
         private GameObject boardInstance;
+        private GameObject environmentEffectInstance;
 
         [Header("Briefing")]
         public LevelBriefingView briefingView;
@@ -114,7 +115,7 @@ namespace Game.Application.UseCases
                 // 2. Varsa Çevre Etkisini (Rüzgar / Moving Board) Sahneye Yükle
                 if (currentLevelDefinition.environmentEffectPrefab != null)
                 {
-                    Instantiate(currentLevelDefinition.environmentEffectPrefab);
+                    environmentEffectInstance = Instantiate(currentLevelDefinition.environmentEffectPrefab);
                 }
 
                 // 3. Süre, parça havuzu ve hedef sadece Pathway (Practice) modunda geçerli
@@ -269,6 +270,12 @@ namespace Game.Application.UseCases
         {
             if (currentLevelDefinition == null) return;
             if (levelTimer != null) levelTimer.Stop();
+
+            if (environmentEffectInstance != null)
+            {
+                var wind = environmentEffectInstance.GetComponent<Game.Application.UseCases.WindForceController>();
+                if (wind != null) wind.StopEffects();
+            }
 
             int starsEarned = 0;
             if (!isTowerCollapsed && !isTimeUp)

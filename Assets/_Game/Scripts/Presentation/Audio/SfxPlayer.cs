@@ -35,8 +35,11 @@ namespace Game.Presentation.Audio
             if (!library.TryGet(id, out SfxLibrary.Entry entry)) return;
 
             AudioClip clip = entry.clips[Random.Range(0, entry.clips.Length)];
-            source.pitch = Random.Range(entry.pitchRange.x, entry.pitchRange.y) * pitchMultiplier;
-            source.PlayOneShot(clip, entry.volume);
+            float pitch = entry.pitchRange.y > 0f
+                ? Random.Range(entry.pitchRange.x, entry.pitchRange.y)
+                : 1f;
+            float vol = entry.volume > 0f ? entry.volume : 1f;
+            source.PlayOneShot(clip, vol);
         }
 
         public static void PlayClip(AudioClip clip, float volume = 1f, float pitch = 1f)

@@ -228,9 +228,16 @@ namespace Game.Presentation.UI
             HideTimer();    
             if (goalText != null) goalText.gameObject.SetActive(false);
 
-            // 2. Game Over Sesini Çal
-            AudioSource audio = GetComponent<AudioSource>();
-            if (audio != null && gameOverSound != null) audio.PlayOneShot(gameOverSound);
+            // 2. Game Over sesi sadece Pathway'de kayıpta çalsın (kazanınca LevelComplete sesi PathwayResultPanel'den gelir)
+            bool isPathwayWin = resultData.Mode == GameMode.Practice
+                                && !resultData.IsTowerCollapsed
+                                && !resultData.IsTimeUp;
+
+            if (!isPathwayWin)
+            {
+                AudioSource audio = GetComponent<AudioSource>();
+                if (audio != null && gameOverSound != null) audio.PlayOneShot(gameOverSound);
+            }
 
             // 3. Mevcut panelleri kapat
             if (pathwayPanel != null) pathwayPanel.HidePanel();

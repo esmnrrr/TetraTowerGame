@@ -60,6 +60,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 7b044bb6383512f4a9d53e6ce9990cb4, type: 2}
+    - target: {fileID: 7788957716915357180, guid: d414d487c65dd904fb330cb1ffaef35d, type: 3}
+      propertyPath: impactSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 0dd1d263f246ff94785c66525b854df9, type: 3}
+    - target: {fileID: 7788957716915357180, guid: d414d487c65dd904fb330cb1ffaef35d, type: 3}
+      propertyPath: minImpactVelocity
+      value: 0.8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
