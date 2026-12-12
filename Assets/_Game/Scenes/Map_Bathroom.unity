@@ -11972,20 +11972,12 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 42278338}
     - target: {fileID: 3329754707531012036, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
-      propertyPath: worldCatalog
-      value: 
-      objectReference: {fileID: 11400000, guid: ab96df609958b9c428eba0a15d3622b2, type: 2}
-    - target: {fileID: 3329754707531012036, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
       propertyPath: progressRepository
       value: 
       objectReference: {fileID: 1069371194}
     - target: {fileID: 6183107341431302835, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
       propertyPath: m_Name
       value: LevelManager
-      objectReference: {fileID: 0}
-    - target: {fileID: 6183107341431302835, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6193792103229825174, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12047,10 +12039,6 @@ PrefabInstance:
       propertyPath: startButton
       value: 
       objectReference: {fileID: 169441610}
-    - target: {fileID: 9082177188252696847, guid: a0d70f681c694774f90fc84a2af0bc2c, type: 3}
-      propertyPath: firstTimeControls
-      value: 'Wet floor: pieces slideeee'
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

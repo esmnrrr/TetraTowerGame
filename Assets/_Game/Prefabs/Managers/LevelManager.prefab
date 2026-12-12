@@ -96,8 +96,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07f9127d0e34dc24cb3ba0e816b98fa3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.UI.GoalLineView
-  lineMaterial: {fileID: 2100000, guid: 373b60705cca5e649adef0abbd738ab1, type: 2}
-  color: {r: 1, g: 0.85, b: 0.2, a: 0.9}
+  lineMaterial: {fileID: 2100000, guid: bf3d64775401b264083fce1aeb1d2374, type: 2}
+  color: {r: 1, g: 0.65, b: 0.09803922, a: 1}
   width: 0.008
   sideMargin: 0.1
 --- !u!114 &9082177188252696847
@@ -116,5 +116,5 @@ MonoBehaviour:
   titleText: {fileID: 0}
   bodyText: {fileID: 0}
   startButton: {fileID: 0}
-  firstTimeControls: "Move: Mouse   \nLeft Click: Hold/Drop\nRotate: Mouse Wheel
-    \nESC: Pause"
+  backButton: {fileID: 0}
+  firstTimeControls: 'Wet floor: pieces slideeee'

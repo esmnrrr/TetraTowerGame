@@ -190,6 +190,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.Audio.PieceCollisionAudio
   impactSound: {fileID: 8300000, guid: dab747ae483c38448b2131bd579d5e21, type: 3}
   minImpactVelocity: 0.8
+  dustPrefab: {fileID: 8347336443873485098, guid: 7a0cab8497c62ec4da5a277fd7ef1750, type: 3}
 --- !u!114 &5203729470532694930
 MonoBehaviour:
   m_ObjectHideFlags: 0
